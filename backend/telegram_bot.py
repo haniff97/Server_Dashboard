@@ -1,5 +1,6 @@
 
 import os
+import asyncio
 
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
@@ -26,7 +27,7 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     await update.message.reply_text("Reasoning 🤖...")
 
-    await update.message.reply_text(analyze_system())
+    await update.message.reply_text(await asyncio.to_thread(analyze_system))
 
 
 
@@ -50,7 +51,7 @@ async def plug(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     await update.message.reply_text("Checking plugs 🔌...")
 
-    await update.message.reply_text(analyze_plugs())
+    await update.message.reply_text(await asyncio.to_thread(analyze_plugs))
 
 
 
@@ -63,6 +64,10 @@ async def reboot(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 if __name__ == '__main__':
+
+    if os.getenv('TELEGRAM_UPDATE_OWNER') == 'infra':
+        print('Telegram updates owned by ai-infra-agent; dashboard poller disabled.')
+        raise SystemExit(0)
 
     app = ApplicationBuilder().token(TELEGRAM_TOKEN).build()
 

@@ -51,3 +51,5 @@ snapshot.json
 tinytuya.json
 tuya-raw.json
 gemini_network_cache.txt
+
+.monitor_cache/

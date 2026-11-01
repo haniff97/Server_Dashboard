@@ -83,7 +83,9 @@ def index_page():
 
         async def on_tab_change(e):
             if e.value == 'Network':
-                await trigger_network_ai()
+                from services.monitoring_agent import cached_report
+                with state.network_lock:
+                    state.network_state['ai_insights'] = cached_report()
 
         toggle.on_value_change(on_tab_change)
 

@@ -36,6 +36,7 @@ module.exports = {
     },
     {
       name: 'homelab-bot',
+      stop_exit_codes: [0],
       script: 'telegram_bot.py',
       args: '/mnt/nvme/Projects/dashboard/backend/telegram_bot.py',
       cwd: '/mnt/nvme/Projects/dashboard/backend',

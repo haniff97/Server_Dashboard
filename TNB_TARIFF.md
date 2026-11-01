@@ -29,3 +29,5 @@ Update AFA in services/tnb_tariff.py after each official monthly publication.
 Forecast rates have not been installed. Missing chargeable-month AFA raises
 an error instead of silently reusing October's rate. No database migration needed.
 Run: python3 -m unittest test_tnb_tariff -v
+
+November 2026 update: verified TNB rates.js on 1 November 2026; AFA +RM0.0360/kWh added. December onward forecasts remain excluded.

@@ -131,18 +131,37 @@ async def update_metrics():
 
 
 async def update_ai_insights():
-    """Reads cached analysis from disk every 30s."""
+    """One monitoring coordinator; existing collectors continue unchanged."""
+    from services import monitoring_agent, port_manager
+    import time
+    started = time.monotonic()
+    previous_issues = None
+    last_auto_attempt = 0.0
     while True:
         try:
-            if os.path.exists(state.AI_CACHE_PATH):
-                mtime = datetime.fromtimestamp(os.path.getmtime(state.AI_CACHE_PATH))
-                with open(state.AI_CACHE_PATH, "r") as f:
-                    cached = f.read()
-                state.ai_insights = f"🕒 Last Analysis: {mtime.strftime('%H:%M')}\n\n{cached}"
-            else:
-                state.ai_insights = "🤖 Click 'Generate Analysis' to run a system summary."
-        except Exception as e:
-            state.ai_insights = f"❌ AI Read Error: {e}"
+            port_error = None
+            try:
+                ports, errors = await run.io_bound(port_manager.inventory)
+            except Exception as exc:
+                ports = []
+                port_error = type(exc).__name__
+            summary = [{key: row.get(key) for key in ('port','protocol','service','status','bound')}
+                       for row in ports][:200]
+            snapshot = await run.io_bound(monitoring_agent.publish_snapshot, state, summary, port_error)
+            issues = monitoring_agent.anomalies(snapshot)
+            # Allow collectors to warm up; one global cooldown also covers UI/bot requests.
+            if (time.monotonic()-started >= 60 and issues and issues != previous_issues
+                    and time.monotonic()-last_auto_attempt >= 300):
+                last_auto_attempt = time.monotonic()
+                await run.io_bound(monitoring_agent.analyze, 'anomaly')
+            if time.monotonic()-started >= 60:
+                previous_issues = issues
+            report = await run.io_bound(monitoring_agent.cached_report)
+            state.ai_insights = report
+            with state.network_lock:
+                state.network_state['ai_insights'] = report
+        except Exception as exc:
+            print(f'[monitoring_agent] refresh failed: {type(exc).__name__}')
         await asyncio.sleep(30)
 
 

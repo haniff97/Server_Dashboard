@@ -206,7 +206,7 @@ def render_server_content(on_nav_to_plugs=None):
             with ui.row().classes('items-start gap-4 w-full'):
                 with ui.column().classes('w-full'):
                     with ui.row().classes('items-center justify-between w-full mb-1'):
-                        ui.label('DeepMind analysis').classes(
+                        ui.label('Monitoring analysis').classes(
                             'text-slate-900 dark:text-white text-sm font-bold uppercase tracking-widest'
                         )
                         async def generate_analysis():

@@ -325,15 +325,98 @@ python3 app.py
 
 ---
 
-## 🤖 AI Agent
+## Cross-project simplification: Telegram and infrastructure actions
 
-`backend/ai_agent.py` is the core AI agent. It:
-1. Collects live system metrics (CPU %, RAM %, CPU temp, top processes)
-2. Sends a structured prompt to the **DeepSeek API**
-3. Receives a 4-line SRE-style health summary
-4. Caches the result to disk so the dashboard can display it without re-running the LLM
+### Problem
 
-The **Telegram bot** (`backend/telegram_bot.py`) exposes this agent via `/status` and `/top` commands.
+The dashboard's `homelab-bot` and the separate `ai-infra-agent` could both poll
+Telegram with the same token, competing for updates. Infrastructure action commands
+also existed in two places with different behavior.
+
+### What changed
+
+- In the infrastructure project, `actions.py` is now the single active allowlisted
+  executor imported by `agent.py`. Existing PM2/Docker targets and K3s limits remain.
+- `TELEGRAM_UPDATE_OWNER=infra` lets the infrastructure agent handle commands and
+  approval callbacks in one polling loop. Commands/callbacks from other chats are ignored.
+- The dashboard bot exits cleanly in that mode. `ecosystem.config.js` uses
+  `stop_exit_codes: [0]` for `homelab-bot` to prevent restart churn.
+- `/status` and `/plug` use the shared dashboard monitoring report; `/stats`, `/top`
+  and the explicit `/reboot` command remain available through the infrastructure bot.
+- The independent infrastructure process remains available for dashboard recovery.
+
+### Deployment and rollback
+
+Deploy both projects. In both environments set:
+
+```env
+TELEGRAM_UPDATE_OWNER=infra
+DASHBOARD_ROOT=/mnt/nvme/Projects/dashboard
+```
+
+Use the same intended bot token and authorized chat. Stop the old `homelab-bot`
+poller before restarting `ai-infra-agent` with the updated environment. Restart the
+dashboard to load its analysis changes. Both processes must share the monitoring
+cache directory described below. No token values should be committed or logged.
+
+Ownership is opt-in; unset variables preserve the previous behavior. For rollback,
+unset the owner setting in both projects and stop the infra poller before restoring
+the dashboard poller, or assign separate bot tokens to independent pollers.
+
+### Validation and limits
+
+Five infrastructure tests passed (`python3 -m unittest test_simplification -v`
+in `ai-infra-agent`), covering allowed/rejected actions, replica limits, chat
+filtering and command routing. Python syntax checks passed. No live host actions
+or Telegram sends were exercised. The dashboard's earlier combined suite passed
+24 tests, including four unified-monitoring tests.
+
+Cross-project telemetry, CPU incident diagnosis, incident storage and RAG remain
+separate. Qdrant/embeddings remain enabled. No RAM reduction is claimed or measured.
+See the infrastructure project's README for its executor and ownership details.
+
+---
+
+## 🤖 Unified monitoring agent
+
+`services/monitoring_agent.py` is the shared read-only analysis path for server,
+network, plugs/energy and ports/services. The existing metrics, plug, network and
+energy collectors and all device controls remain separate and unchanged in purpose.
+The existing 30-second AI-cache worker now publishes a bounded snapshot and checks
+CPU, RAM, storage, temperature, offline plugs and network thresholds. After a
+60-second warmup, changed active issues can request one combined AI report.
+Normal readings do not trigger periodic AI requests. Existing network Telegram
+alerts remain under the network controller; the coordinator does not duplicate them.
+
+Server Generate, Network analysis and Telegram `/status` and `/plug` all use the
+same combined report. Opening the Network tab reads the cache rather than calling
+AI. A thread lock plus a filesystem lock serializes requests across the dashboard
+and Telegram processes. The default global cooldown is 300 seconds, including
+manual requests; failed requests also back off and preserve the last good report.
+Snapshots older than 120 seconds are rejected instead of analyzed as live data.
+The Telegram bot reads the dashboard snapshot, so the dashboard must be running.
+
+Optional environment settings:
+
+```env
+MONITOR_AI_COOLDOWN=300
+# Both dashboard and bot must use the same writable directory.
+# Default: .monitor_cache in the project root
+MONITOR_CACHE_DIR=/mnt/nvme/Projects/dashboard/.monitor_cache
+```
+
+The agent sends bounded metric summaries to the existing DeepSeek API, excluding
+credentials and control tokens. It recommends actions only; it never operates plugs
+or services. File updates are atomic. The legacy backend analysis function names
+remain compatibility wrappers. `/stats` and `/top` still return their existing
+non-AI data. Restart both `homelab-dashboard` and `homelab-bot` after deployment.
+
+Expected benefit is fewer duplicate AI requests. DeepSeek runs remotely, so this
+change does not establish a RAM reduction; dashboard and bot still run as separate
+processes. No production RAM measurements have been taken.
+
+Validation: `python3 -m unittest test_monitoring_agent -v` checks simultaneous
+requests, cooldown/failure behavior, stale snapshots and thresholds.
 
 ---
 

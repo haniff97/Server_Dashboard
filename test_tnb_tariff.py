@@ -19,6 +19,9 @@ class TariffTests(unittest.TestCase):
         self.assertGreater(self.bill(1500.01), self.bill(1500)+100)
         self.assertGreater(self.bill(700, '2026-08'), self.bill(700))
 
+    def test_november_published_afa(self):
+        self.assertEqual(self.bill(900, '2026-11'), 444.08)
+
     def test_allocation_adds_to_one_bill(self):
         shares = [allocate_tnb_cost(k, 900, year_month='2026-10') for k in (200,300,400)]
         self.assertAlmostEqual(sum(shares), self.bill(900), places=5)
@@ -38,7 +41,7 @@ class TariffTests(unittest.TestCase):
     def test_unknown_future_rate_and_bad_usage(self):
         for value in (-1, float('nan'), float('inf')):
             with self.assertRaises(ValueError): self.bill(value)
-        with self.assertRaises(ValueError): self.bill(900, '2026-11')
+        with self.assertRaises(ValueError): self.bill(900, '2026-12')
         with self.assertRaises(ValueError): allocate_tnb_cost(10, 5)
         self.assertEqual(self.bill(200, '2026-11'), 38.86)
 

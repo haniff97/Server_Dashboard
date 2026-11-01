@@ -71,32 +71,10 @@ def fetch_network_metrics() -> dict:
     return {t: probe_target(t) for t in state.NETWORK_TARGETS}
 
 
-def call_gemini_network(summary: str) -> str:
-    api_key = os.getenv("DEEPSEEK_API_KEY", "")
-    if not api_key:
-        return "⚠️ DEEPSEEK_API_KEY not set."
-    try:
-        import requests as _req
-        prompt = (
-            "You are a network SRE assistant. Analyse the following homelab network probe data "
-            "and give a concise 2–4 sentence diagnosis. State if the issue is internal (LAN/router) "
-            "or external (ISP/BGP). If all healthy, confirm it briefly.\n\n"
-            f"{summary}"
-        )
-        resp = _req.post(
-            "https://api.deepseek.com/chat/completions",
-            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-            json={"model": "deepseek-chat", "messages": [{"role": "user", "content": prompt}], "max_tokens": 200},
-            timeout=30,
-        )
-        resp.raise_for_status()
-        text = resp.json()["choices"][0]["message"]["content"].strip()
-        ts = datetime.now().strftime("%H:%M")
-        with open(state.NETWORK_AI_CACHE_PATH, "w") as f:
-            f.write(text)
-        return f"🕒 Last Analysis: {ts}\n\n{text}"
-    except Exception as e:
-        return f"❌ DeepSeek error: {str(e)[:60]}"
+def call_gemini_network(summary=""):
+    """Compatibility wrapper: all analysis now uses the unified snapshot."""
+    from services.monitoring_agent import analyze
+    return analyze('network')
 
 
 def send_telegram_alert(message: str):

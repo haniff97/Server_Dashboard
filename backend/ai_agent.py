@@ -58,53 +58,9 @@ def get_live_data() -> dict:
     return stats
 
 
-def analyze_system(triggered_by: str = "manual") -> str:
-    """
-    Call DeepSeek to generate a system summary.
-    triggered_by: 'manual' (button) or 'anomaly' (auto-triggered by threshold breach)
-    Result is written to CACHE_FILE so the dashboard can read it.
-    """
-    if not API_KEY:
-        return "⚠️ DEEPSEEK_API_KEY not set."
-
-    live = get_live_data()
-
-    prompt = f"""
-SYSTEM DATA: {json.dumps(live)}
-
-ACT AS: A professional SRE Monitoring Agent.
-OUTPUT RULES:
-1. Reply STRICTLY in 4 lines.
-2. No "Here is a summary" or extra text.
-3. Use exactly these emojis.
-
-LINE 1: ⚙️ SYSTEM: [Status of CPU {live['cpu_percent']}% and RAM {live['memory_percent']}%]
-LINE 2: 🌡️ THERMALS: [CPU Temp {live['cpu_temp']}°C status]
-LINE 3: 🔥 TOP APP: [{live['top_app']} is the heaviest process]
-LINE 4: 💡 INSIGHT: [1 short actionable SRE tip]
-"""
-
-    try:
-        resp = requests.post(
-            DEEPSEEK_URL,
-            headers={"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"},
-            json={
-                "model": MODEL,
-                "messages": [{"role": "user", "content": prompt}],
-                "max_tokens": 300,
-                "temperature": 0.3,
-            },
-            timeout=30,
-        )
-        resp.raise_for_status()
-        analysis = resp.json()["choices"][0]["message"]["content"].strip()
-
-        with open(CACHE_FILE, "w") as f:
-            f.write(f"[{triggered_by.upper()}]\n{analysis}")
-
-        return analysis
-    except Exception as e:
-        return f"❌ DeepSeek error: {str(e)[:60]}"
+def analyze_system(triggered_by="manual"):
+    from services.monitoring_agent import analyze
+    return analyze(triggered_by)
 
 
 # ── Plug data (reads today's DB summary — works across processes) ─────────────
@@ -132,59 +88,9 @@ def get_plug_data() -> list:
         return [{"error": str(e)}]
 
 
-def analyze_plugs() -> str:
-    """
-    AI insight for each smart plug based on today's energy data.
-    Returns one block per plug: status line + actionable insight line.
-    """
-    if not API_KEY:
-        return "⚠️ DEEPSEEK_API_KEY not set."
-
-    plugs = get_plug_data()
-    if not plugs or "error" in plugs[0]:
-        err = plugs[0].get("error", "unknown") if plugs else "no data"
-        return f"⚠️ Could not read plug data: {err}"
-
-    data_lines = []
-    for p in plugs:
-        state = "ON" if p["avg_watts"] > 0.5 else "OFF"
-        data_lines.append(
-            f"{p['name']} ({p['zone']}): {state}, avg={p['avg_watts']}W, "
-            f"peak={p['peak_watts']}W, today={p['total_kwh']:.4f}kWh"
-        )
-    data_block = "\n".join(data_lines)
-
-    prompt = f"""You are a smart home energy SRE agent. Analyze today's smart plug data below.
-
-For EACH plug write exactly 2 lines — no intro, no outro:
-LINE 1: [🟢 if ON / 🔴 if OFF] [Plug Name] is [on/off] ([avg watts]W)
-LINE 2: [One concise SRE action tip or status observation]
-
-DATA:
-{data_block}
-
-Rules:
-- 🟢 if avg_watts > 0.5, otherwise 🔴
-- Keep each tip under 12 words
-- No markdown, no bullet points
-"""
-
-    try:
-        resp = requests.post(
-            DEEPSEEK_URL,
-            headers={"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"},
-            json={
-                "model": MODEL,
-                "messages": [{"role": "user", "content": prompt}],
-                "max_tokens": 200,
-                "temperature": 0.3,
-            },
-            timeout=30,
-        )
-        resp.raise_for_status()
-        return resp.json()["choices"][0]["message"]["content"].strip()
-    except Exception as e:
-        return f"❌ DeepSeek error: {str(e)[:60]}"
+def analyze_plugs():
+    from services.monitoring_agent import analyze
+    return analyze('telegram-plugs')
 
 
 if __name__ == "__main__":
