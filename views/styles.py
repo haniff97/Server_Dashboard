@@ -471,19 +471,47 @@ def add_common_styles():
             border-color: color-mix(in srgb, var(--brand) 24%, var(--stroke)) !important;
         }
 
-        /* ── Stitch Terminal / AI Reflection Card ──────────────────────────── */
+        /* ── AI Summary Card (Clean Rendered Markdown) ─────────────────────── */
         .analysis-panel {
-            position: relative;
-            overflow: hidden;
             padding: 20px 24px !important;
         }
-        .stitch-cursor {
-            display: inline-block;
-            width: 7px; height: 13px;
-            background: var(--brand);
-            border-radius: 2px;
-            vertical-align: middle;
-            margin-left: 6px;
+        .ai-summary-md {
+            font-family: var(--font-sans);
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: var(--ink);
+            width: 100%;
+        }
+        .ai-summary-md h1, .ai-summary-md h2, .ai-summary-md h3 {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 14px 0 6px;
+            line-height: 1.3;
+        }
+        .ai-summary-md > :first-child { margin-top: 0; }
+        .ai-summary-md p { margin: 0 0 8px; color: var(--ink); }
+        .ai-summary-md ul, .ai-summary-md ol {
+            margin: 0 0 10px;
+            padding-left: 18px;
+        }
+        .ai-summary-md li {
+            margin-bottom: 4px;
+            color: var(--ink);
+        }
+        .ai-summary-md strong {
+            font-weight: 600;
+            color: var(--ink);
+        }
+        .ai-summary-md code {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            background: var(--inset);
+            padding: 1px 5px;
+            border-radius: 5px;
         }
 
         /* ── Energy Page ───────────────────────────────────────────────────── */

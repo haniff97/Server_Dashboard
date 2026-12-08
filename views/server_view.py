@@ -199,19 +199,15 @@ def render_server_content(on_nav_to_plugs=None):
 
         ui.timer(3.0, update_iot_display)
 
-        # ── 3. AI Analysis Card (Stitch Reflect Block) ───────────────────────
+        # ── 3. AI Summary Card (Clean Rendered Markdown) ─────────────────────
         with ui.card().classes('glass-card analysis-panel w-full'):
-            ui.element('div').classes('stitch-aurora-bar')
-            with ui.column().classes('w-full gap-2'):
+            with ui.column().classes('w-full gap-3'):
                 with ui.row().classes('items-center justify-between w-full'):
-                    with ui.row().classes('items-center gap-2'):
-                        ui.label('AGENT · REFLECT').classes('stitch-mono text-[11px] font-semibold tracking-wider').style('color:var(--brand)')
-                        ui.element('span').classes('stitch-cursor')
+                    ui.label('AI SUMMARY').classes('stat-label')
                     async def generate_analysis():
-                        state.ai_insights = "⏳ Generating system analysis..."
+                        state.ai_insights = "Generating system summary..."
                         result = await run.io_bound(run_deepseek_analysis)
-                        state.ai_insights = f"🕒 {datetime.now().strftime('%H:%M')}\n\n{result}"
-                    ui.button('Generate', icon='bolt', on_click=generate_analysis).props('unelevated no-caps dense').classes('stitch-glow-btn')
-                ui.label().bind_text_from(state, 'ai_insights').classes(
-                    'stitch-mono text-xs whitespace-pre-wrap leading-relaxed'
-                ).style('color:var(--ink)')
+                        state.ai_insights = f"*Updated {datetime.now().strftime('%H:%M')}*\n\n{result}"
+                    ui.button('Refresh', icon='refresh', on_click=generate_analysis).props('unelevated no-caps dense').classes('stitch-ghost-btn')
+                ui.separator()
+                ui.markdown().bind_content_from(state, 'ai_insights').classes('ai-summary-md')

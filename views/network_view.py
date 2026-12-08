@@ -95,19 +95,13 @@ def render_network_content():
             # ── Right: AI + Actions + Route Log ──────────────────────────────
             with ui.column().classes('col-span-1 gap-4'):
 
-                # AI Insights card (Stitch Reflect)
-                with ui.card().classes('glass-card w-full relative overflow-hidden p-5'):
-                    ui.element('div').classes('stitch-aurora-bar')
-                    with ui.row().classes('w-full justify-between items-center mb-2'):
-                        with ui.row().classes('items-center gap-2'):
-                            ui.label('NETWORK · REFLECT').classes('stitch-mono text-[11px] font-semibold tracking-wider').style('color:var(--brand)')
-                            ui.element('span').classes('stitch-cursor')
-
+                # AI Insights card (Clean Rendered Markdown)
+                with ui.card().classes('glass-card w-full p-5 gap-3'):
+                    ui.label('AI SUMMARY').classes('stat-label')
+                    ui.separator()
                     with network_lock:
                         init_ai = network_state['ai_insights']
-                    ai_label = ui.label(init_ai).classes(
-                        'stitch-mono text-xs whitespace-pre-line leading-relaxed'
-                    ).style('color:var(--ink)')
+                    ai_label = ui.markdown(init_ai).classes('ai-summary-md')
 
                 # Action buttons
                 with ui.card().classes('glass-card w-full p-5 gap-3'):
@@ -217,7 +211,7 @@ def render_network_content():
                 elems['card'].style(replace='')
 
         # AI insights
-        ai_label.set_text(ai_text)
+        ai_label.set_content(ai_text)
 
         # Route log
         log_container.clear()

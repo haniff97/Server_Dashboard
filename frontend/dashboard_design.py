@@ -812,19 +812,38 @@ def add_common_styles():
             border-color: color-mix(in srgb, var(--brand) 24%, var(--stroke)) !important;
         }
 
-        /* ── Stitch Terminal / AI Reflection Card ──────────────────────────── */
+        /* ── AI Summary Card (Clean Rendered Markdown) ─────────────────────── */
         .analysis-panel {
-            position: relative;
-            overflow: hidden;
             padding: 20px 24px !important;
         }
-        .stitch-cursor {
-            display: inline-block;
-            width: 7px; height: 13px;
-            background: var(--brand);
-            border-radius: 2px;
-            vertical-align: middle;
-            margin-left: 6px;
+        .ai-summary-md {
+            font-family: var(--font-sans);
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: var(--ink);
+            width: 100%;
+        }
+        .ai-summary-md h1, .ai-summary-md h2, .ai-summary-md h3 {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 14px 0 6px;
+            line-height: 1.3;
+        }
+        .ai-summary-md > :first-child { margin-top: 0; }
+        .ai-summary-md p { margin: 0 0 8px; color: var(--ink); }
+        .ai-summary-md ul, .ai-summary-md ol { margin: 0 0 10px; padding-left: 18px; }
+        .ai-summary-md li { margin-bottom: 4px; color: var(--ink); }
+        .ai-summary-md strong { font-weight: 600; color: var(--ink); }
+        .ai-summary-md code {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            background: var(--inset);
+            padding: 1px 5px;
+            border-radius: 5px;
         }
 
         /* ── Energy Page ───────────────────────────────────────────────────── */
@@ -1145,16 +1164,12 @@ def render_server_content(on_nav_to_plugs=None):
 
         ui.timer(3.0, update_iot_display)
 
-        # 3. Stitch Loop Reflection / Agent Telemetry Card
+        # 3. AI Summary Card (Clean Rendered Markdown)
         with ui.card().classes('glass-card analysis-panel w-full'):
-            ui.element('div').classes('stitch-aurora-bar')
-            with ui.column().classes('w-full gap-2'):
-                with ui.row().classes('items-center gap-2'):
-                    ui.label('AGENT · REFLECT').classes('stitch-mono text-[11px] font-semibold tracking-wider').style('color:var(--brand)')
-                    ui.element('span').classes('stitch-cursor')
-                ui.label().bind_text_from(globals(), 'ai_insights').classes(
-                    'stitch-mono text-xs whitespace-pre-wrap leading-relaxed'
-                ).style('color:var(--ink)')
+            with ui.column().classes('w-full gap-3'):
+                ui.label('AI SUMMARY').classes('stat-label')
+                ui.separator()
+                ui.markdown().bind_content_from(globals(), 'ai_insights').classes('ai-summary-md')
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  RENDER ENERGY CONTENT
@@ -1888,14 +1903,11 @@ def render_network_content():
 
             # Right Column (AI & Logs)
             with ui.column().classes('col-span-1 gap-4'):
-                # AI Insights — Stitch Reflect Card
-                with ui.card().classes('glass-card w-full relative overflow-hidden p-5'):
-                    ui.element('div').classes('stitch-aurora-bar')
-                    with ui.row().classes('w-full justify-between items-center mb-2'):
-                        with ui.row().classes('items-center gap-2'):
-                            ui.label('NETWORK · REFLECT').classes('stitch-mono text-[11px] font-semibold tracking-wider').style('color:var(--brand)')
-                            ui.element('span').classes('stitch-cursor')
-                    ai_label = ui.label(network_state["ai_insights"]).classes('stitch-mono text-xs whitespace-pre-line leading-relaxed').style('color:var(--ink)')
+                # AI Insights — Clean Rendered Markdown
+                with ui.card().classes('glass-card w-full p-5 gap-3'):
+                    ui.label('AI SUMMARY').classes('stat-label')
+                    ui.separator()
+                    ai_label = ui.markdown(network_state["ai_insights"]).classes('ai-summary-md')
 
                 # Action Buttons
                 with ui.card().classes('glass-card w-full p-5 gap-3'):
@@ -1939,7 +1951,7 @@ def render_network_content():
                 elements['loss'].classes(replace='stitch-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full').style(replace='background:var(--positive-soft);color:var(--positive)')
                 elements['card'].style(replace='')
 
-        ai_label.set_text(network_state["ai_insights"])
+        ai_label.set_content(network_state["ai_insights"])
 
         log_container.clear()
         for log in network_state["route_log"]:
