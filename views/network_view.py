@@ -18,49 +18,51 @@ NETWORK_TARGET_LABELS = state.NETWORK_TARGET_LABELS
 
 
 def render_network_content():
-    with ui.column().classes('w-full gap-4 sm:gap-6'):
-        with ui.row().classes('items-center gap-2 mb-2 w-full'):
-            ui.icon('router', color='primary').classes('text-2xl')
-            ui.label('Network Monitor').classes('text-lg font-semibold text-slate-800 dark:text-gray-200')
+    with ui.column().classes('w-full gap-4 sm:gap-5'):
+        with ui.row().classes('items-center justify-between w-full'):
+            ui.label('LIVE ROUTES & LATENCY').classes('stat-label')
             health_badge = ui.badge('GOOD', color='positive').classes(
-                'ml-auto font-bold px-3 py-1 text-sm rounded-full shadow-sm'
+                'stitch-mono font-semibold px-3 py-1 text-[11px] rounded-full'
             )
 
-        with ui.grid().classes('w-full gap-6 grid-cols-1 lg:grid-cols-3'):
+        with ui.grid().classes('w-full gap-5 grid-cols-1 lg:grid-cols-3'):
 
             # ── Left: Chart + Target Cards ────────────────────────────────────
             with ui.column().classes('col-span-1 lg:col-span-2 gap-4'):
 
-                with ui.card().classes('glass-card w-full p-4'):
-                    with ui.row().classes('w-full justify-between items-center mb-2'):
-                        ui.label('Live Latency (ms)').classes(
-                            'font-semibold text-slate-700 dark:text-gray-300'
-                        )
-                        ui.icon('timeline', color='gray-400')
+                with ui.card().classes('glass-card w-full p-5'):
+                    with ui.row().classes('w-full justify-between items-center mb-3'):
+                        ui.label('LIVE LATENCY · MS').classes('stat-label')
+                        ui.icon('timeline', size='18px').style('color:var(--brand)')
 
                     with network_lock:
                         init_series = [
                             {
                                 'name': NETWORK_TARGET_LABELS.get(target, target),
                                 'type': 'line',
-                                'smooth': False,
+                                'smooth': 0.25,
                                 'showSymbol': False,
-                                'lineStyle': {'width': 3},
+                                'lineStyle': {'width': 2.5},
                                 'data': list(network_state['targets'][target]['history'])
                             }
                             for target in NETWORK_TARGETS
                         ]
 
                     chart = ui.echart({
-                        'tooltip': {'trigger': 'axis'},
+                        'tooltip': {
+                            'trigger': 'axis',
+                            'backgroundColor': 'rgba(7, 6, 12, 0.88)',
+                            'borderColor': 'rgba(255, 255, 255, 0.12)',
+                            'textStyle': {'color': '#f3f3f7', 'fontFamily': 'Google Sans Code, monospace', 'fontSize': 12}
+                        },
                         'legend': {
                             'data': [NETWORK_TARGET_LABELS.get(t, t) for t in NETWORK_TARGETS],
-                            'textStyle': {'color': '#94a3b8'},
+                            'textStyle': {'color': '#8a8a94', 'fontFamily': 'Google Sans Code, monospace', 'fontSize': 11},
                             'bottom': 0
                         },
                         'grid': {
                             'left': '3%', 'right': '4%',
-                            'bottom': '15%', 'top': '5%',
+                            'bottom': '15%', 'top': '6%',
                             'containLabel': True
                         },
                         'xAxis': {
@@ -69,10 +71,11 @@ def render_network_content():
                         },
                         'yAxis': {
                             'type': 'value',
-                            'splitLine': {'lineStyle': {'color': 'rgba(255,255,255,0.08)'}}
+                            'axisLabel': {'color': '#8a8a94', 'fontFamily': 'Google Sans Code, monospace', 'fontSize': 10},
+                            'splitLine': {'lineStyle': {'color': 'rgba(138,138,148,0.16)', 'type': 'dashed'}}
                         },
                         'series': init_series,
-                        'color': ['#3b82f6', '#a855f7', '#f97316']
+                        'color': ['#4f44e1', '#9333ea', '#0ea5e9']
                     }).classes('w-full h-64')
 
                 # Per-target status cards
@@ -80,43 +83,35 @@ def render_network_content():
                 with ui.grid().classes('w-full gap-4 grid-cols-1 sm:grid-cols-3'):
                     for target in NETWORK_TARGETS:
                         with ui.card().classes(
-                            'glass-card items-center text-center p-4 transition-all'
+                            'glass-card items-start p-5 transition-all gap-2'
                         ) as c:
-                            ui.label(NETWORK_TARGET_LABELS.get(target, target)).classes(
-                                'text-sm font-medium text-slate-500 dark:text-gray-400 mb-1'
-                            )
-                            lat_label = ui.label('— ms').classes(
-                                'text-2xl font-bold text-slate-800 dark:text-white'
-                            )
+                            ui.label(NETWORK_TARGET_LABELS.get(target, target).upper()).classes('stat-label')
+                            lat_label = ui.label('— ms').classes('text-2xl font-medium stitch-mono').style('color:var(--ink)')
                             loss_label = ui.label('0.0% loss').classes(
-                                'text-xs text-positive font-semibold mt-1 '
-                                'bg-green-100 dark:bg-green-900/30 px-2 py-0.5 rounded'
-                            )
+                                'stitch-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full'
+                            ).style('background:var(--positive-soft);color:var(--positive)')
                             target_cards[target] = {'lat': lat_label, 'loss': loss_label, 'card': c}
 
             # ── Right: AI + Actions + Route Log ──────────────────────────────
             with ui.column().classes('col-span-1 gap-4'):
 
-                # AI Insights card
-                with ui.card().classes('glass-card w-full relative overflow-hidden p-4'):
-                    ui.html(
-                        '<div class="absolute inset-0 bg-gradient-to-br '
-                        'from-purple-500/10 to-blue-500/5 z-0 pointer-events-none"></div>'
-                    )
-                    with ui.row().classes('w-full justify-between items-center mb-3 z-10'):
+                # AI Insights card (Stitch Reflect)
+                with ui.card().classes('glass-card w-full relative overflow-hidden p-5'):
+                    ui.element('div').classes('stitch-aurora-bar')
+                    with ui.row().classes('w-full justify-between items-center mb-2'):
                         with ui.row().classes('items-center gap-2'):
-                            ui.icon('auto_awesome', color='purple-400').classes('animate-pulse')
-                            ui.label('AI Insights').classes('font-bold text-purple-700 dark:text-purple-400')
+                            ui.label('NETWORK · REFLECT').classes('stitch-mono text-[11px] font-semibold tracking-wider').style('color:var(--brand)')
+                            ui.element('span').classes('stitch-cursor')
 
                     with network_lock:
                         init_ai = network_state['ai_insights']
                     ai_label = ui.label(init_ai).classes(
-                        'text-sm text-slate-600 dark:text-gray-300 z-10 whitespace-pre-line leading-relaxed'
-                    )
+                        'stitch-mono text-xs whitespace-pre-line leading-relaxed'
+                    ).style('color:var(--ink)')
 
                 # Action buttons
-                with ui.card().classes('glass-card w-full p-4'):
-                    ui.label('Actions').classes('font-semibold text-slate-700 dark:text-gray-300 mb-3')
+                with ui.card().classes('glass-card w-full p-5 gap-3'):
+                    ui.label('DIAGNOSTIC ACTIONS').classes('stat-label')
 
                     async def _gen_isp_report():
                         """Force an immediate AI report regardless of interval."""
@@ -152,23 +147,23 @@ def render_network_content():
                                     network_state['last_traceroute'][target] = hops
 
                     ui.button(
-                        'Generate ISP Report', icon='description', color='primary',
+                        'Generate ISP Report', icon='description',
                         on_click=_gen_isp_report
-                    ).props('unelevated rounded').classes('w-full mb-2 shadow-sm')
+                    ).props('unelevated no-caps').classes('stitch-glow-btn w-full')
 
                     ui.button(
-                        'Run Manual Traceroute', icon='route', color='secondary',
+                        'Run Manual Traceroute', icon='route',
                         on_click=_manual_traceroute
-                    ).props('unelevated rounded').classes('w-full shadow-sm')
+                    ).props('unelevated no-caps').classes('stitch-dark-btn w-full')
 
-                # Route Event Log
-                with ui.card().classes('glass-card w-full flex-grow p-4'):
-                    with ui.row().classes('w-full items-center gap-2 mb-3'):
-                        ui.icon('list_alt', color='gray-400')
-                        ui.label('Route Events').classes('font-semibold text-slate-700 dark:text-gray-300')
+                # Route Event Log (Stitch Terminal)
+                with ui.card().classes('glass-card w-full flex-grow p-5 gap-3'):
+                    with ui.row().classes('w-full items-center justify-between'):
+                        ui.label('ROUTE EVENTS').classes('stat-label')
+                        ui.icon('terminal', size='16px').style('color:var(--subtle)')
                     log_container = ui.column().classes(
-                        'w-full text-xs font-mono text-slate-600 dark:text-gray-400 gap-2'
-                    )
+                        'w-full stitch-mono text-[11px] gap-2 p-3 rounded-xl'
+                    ).style('background:var(--inset);border:1px solid var(--stroke);color:var(--muted)')
                     with network_lock:
                         for log in network_state['route_log']:
                             with log_container:
@@ -212,16 +207,14 @@ def render_network_content():
 
             if td['packet_loss'] >= state.NETWORK_PACKET_LOSS_THRESHOLD:
                 elems['loss'].classes(
-                    replace='text-xs text-negative font-semibold mt-1 '
-                            'bg-red-100 dark:bg-red-900/30 px-2 py-0.5 rounded animate-pulse'
-                )
-                elems['card'].classes(add='border-2 border-red-500/50')
+                    replace='stitch-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full'
+                ).style(replace='background:var(--negative-soft);color:var(--negative)')
+                elems['card'].style(replace='border-color:var(--negative) !important')
             else:
                 elems['loss'].classes(
-                    replace='text-xs text-positive font-semibold mt-1 '
-                            'bg-green-100 dark:bg-green-900/30 px-2 py-0.5 rounded'
-                )
-                elems['card'].classes(remove='border-2 border-red-500/50')
+                    replace='stitch-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full'
+                ).style(replace='background:var(--positive-soft);color:var(--positive)')
+                elems['card'].style(replace='')
 
         # AI insights
         ai_label.set_text(ai_text)

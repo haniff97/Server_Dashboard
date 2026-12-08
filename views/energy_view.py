@@ -22,53 +22,56 @@ def render_energy_content():
     with ui.column().classes('w-full gap-4 sm:gap-6'):
 
         # ── 1. Top 3 Primary Metric Cards ─────────────────────────────────────
-        with ui.grid().classes('w-full gap-4 sm:gap-6 grid-cols-1 md:grid-cols-3 items-stretch'):
+        with ui.grid().classes('w-full gap-4 grid-cols-1 md:grid-cols-3 items-stretch'):
 
             # 1. Live Power
-            with ui.card().classes('glass-card energy-summary p-5 flex flex-col items-start justify-center relative overflow-hidden'):
-                ui.label('LIVE POWER').classes('text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest absolute top-4 left-4')
-                ui.icon('bolt', size='sm', color='warning').classes('absolute top-4 right-4 opacity-30')
-                live_power_label = ui.label('0.0').classes('energy-number text-4xl font-semibold mt-6')
-                ui.label('Watts (W)').classes('text-xs text-slate-500 mt-2 uppercase tracking-widest font-semibold')
+            with ui.card().classes('glass-card energy-summary flex flex-col justify-between relative overflow-hidden'):
+                with ui.row().classes('w-full items-center justify-between'):
+                    ui.label('LIVE POWER').classes('stat-label')
+                    ui.icon('bolt', size='18px').style('color:var(--brand)')
+                live_power_label = ui.label('0.0').classes('energy-number my-2')
+                ui.label('WATTS · REAL-TIME LOAD').classes('stitch-mono text-[10.5px] font-medium').style('color:var(--subtle)')
 
             # 2. Today's Total Energy
-            with ui.card().classes('glass-card energy-summary p-5 flex flex-col items-start justify-center relative overflow-hidden'):
-                ui.label("TODAY'S ENERGY").classes('text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest absolute top-4 left-4')
-                ui.icon('eco', size='sm', color='positive').classes('absolute top-4 right-4 opacity-30')
-                total_kwh_label = ui.label('0.000').classes('energy-number text-4xl font-semibold mt-6')
-                ui.label('kWh').classes('text-xs text-slate-500 mt-2 uppercase tracking-widest font-semibold')
+            with ui.card().classes('glass-card energy-summary flex flex-col justify-between relative overflow-hidden'):
+                with ui.row().classes('w-full items-center justify-between'):
+                    ui.label("TODAY'S ENERGY").classes('stat-label')
+                    ui.icon('eco', size='18px').style('color:var(--positive)')
+                total_kwh_label = ui.label('0.000').classes('energy-number my-2')
+                ui.label('KWH · ACCUMULATED TODAY').classes('stitch-mono text-[10.5px] font-medium').style('color:var(--subtle)')
 
             # 3. Total Cost
-            with ui.card().classes('glass-card energy-summary p-5 flex flex-col items-start justify-center relative overflow-hidden'):
-                ui.label("TOTAL COST").classes('text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest absolute top-4 left-4')
-                ui.icon('payments', size='sm', color='primary').classes('absolute top-4 right-4 opacity-30')
-                cost_label = ui.label('0.00').classes('energy-number text-4xl font-semibold mt-6')
-                ui.label('RM (Domestic General estimate)').classes('text-xs text-slate-500 mt-2 uppercase tracking-widest font-semibold')
+            with ui.card().classes('glass-card energy-summary flex flex-col justify-between relative overflow-hidden'):
+                with ui.row().classes('w-full items-center justify-between'):
+                    ui.label("ESTIMATED COST").classes('stat-label')
+                    ui.icon('payments', size='18px').style('color:var(--magenta)')
+                cost_label = ui.label('0.00').classes('energy-number my-2')
+                ui.label('RM · TNB DOMESTIC GENERAL').classes('stitch-mono text-[10.5px] font-medium').style('color:var(--subtle)')
 
 
         # ── 2. Secondary Metrics & Device Selector ────────────────────────────
-        with ui.row().classes('w-full gap-4 sm:gap-6 items-stretch flex-col lg:flex-row'):
+        with ui.row().classes('w-full gap-4 items-stretch flex-col lg:flex-row'):
 
             with ui.column().classes('flex flex-col gap-4 flex-1 justify-center w-full'):
-                with ui.card().classes('glass-card p-4 w-full flex flex-row items-center justify-between'):
-                    with ui.column():
+                with ui.card().classes('glass-card p-5 w-full flex flex-row items-center justify-between'):
+                    with ui.column().classes('gap-0.5'):
                         ui.label('PEAK USAGE').classes('stat-label')
-                        ui.label('Highest spike this session').classes('text-[10px] text-slate-500')
-                    with ui.row().classes('items-baseline gap-1'):
-                        peak_usage_label = ui.label('0.000').classes('stat-value text-warning')
-                        ui.label('kW').classes('text-xs text-slate-400 font-bold')
+                        ui.label('Highest spike this session').classes('text-xs').style('color:var(--subtle)')
+                    with ui.row().classes('items-baseline gap-1.5'):
+                        peak_usage_label = ui.label('0.000').classes('stat-value').style('color:var(--brand)')
+                        ui.label('kW').classes('stitch-mono text-xs font-medium').style('color:var(--muted)')
 
-                with ui.card().classes('glass-card p-4 w-full flex flex-row items-center justify-between'):
-                    with ui.column():
-                        ui.label('MONTH ACCUMULATE USAGE').classes('stat-label')
-                        ui.label('Total energy this month').classes('text-[10px] text-slate-500')
-                    with ui.row().classes('items-baseline gap-1'):
-                        month_usage_label = ui.label('0.000').classes('stat-value text-secondary')
-                        ui.label('kWh').classes('text-xs text-slate-400 font-bold')
+                with ui.card().classes('glass-card p-5 w-full flex flex-row items-center justify-between'):
+                    with ui.column().classes('gap-0.5'):
+                        ui.label('MONTH ACCUMULATED').classes('stat-label')
+                        ui.label('Total energy this billing cycle').classes('text-xs').style('color:var(--subtle)')
+                    with ui.row().classes('items-baseline gap-1.5'):
+                        month_usage_label = ui.label('0.000').classes('stat-value').style('color:var(--magenta)')
+                        ui.label('kWh').classes('stitch-mono text-xs font-medium').style('color:var(--muted)')
 
             # Device Selector Box
-            with ui.card().classes('glass-card p-4 sm:p-6 flex flex-col gap-4 w-full lg:w-[320px]'):
-                ui.label('Device Filter').classes('text-sm font-bold text-slate-400 uppercase')
+            with ui.card().classes('glass-card p-5 flex flex-col justify-between gap-3 w-full lg:w-[320px]'):
+                ui.label('SCOPE · DEVICE SELECTOR').classes('stat-label')
 
                 dev_options = ['All Plugs (Total)'] + [cfg['name'] for cfg in tuya_local.DEVICES.values()]
                 name_to_key = {cfg['name']: k for k, cfg in tuya_local.DEVICES.items()}
@@ -81,65 +84,65 @@ def render_energy_content():
 
                 ui.select(
                     dev_options, value='All Plugs (Total)',
-                    label='Select Device', on_change=on_device_change
-                ).props('outlined rounded popup-content-class="glass-menu"').classes('w-full')
+                    label='Target Plug', on_change=on_device_change
+                ).props('outlined rounded dense popup-content-class="glass-menu"').classes('w-full')
 
         # ── 3. Power & Energy History Chart ──────────────────────────────────
         chart_filter = {'value': 'Live'}
         with ui.element('div').classes('split-card w-full mb-6'):
             with ui.column().classes('split-left flex flex-col justify-between hidden md:flex'):
-                with ui.column():
-                    ui.label('Analytics').classes('text-xs font-bold uppercase tracking-widest opacity-80 mb-2')
-                    ui.label('Energy\nTrends').classes('text-3xl font-black mt-2 whitespace-pre-line leading-tight')
-                    ui.label('Monitor real-time and historical power draw to optimize efficiency.').classes('text-sm opacity-90 mt-4')
-                ui.icon('monitoring', size='xl').classes('mt-8 opacity-40')
-            with ui.column().classes('split-right'):
+                with ui.column().classes('gap-2'):
+                    ui.label('ANALYTICS · TELEMETRY').classes('stitch-mono text-[10.5px] font-semibold tracking-wider').style('color:var(--brand)')
+                    ui.label('Energy\nTrends').classes('text-2xl font-medium whitespace-pre-line leading-tight').style('letter-spacing:-0.025em;color:var(--ink)')
+                    ui.label('Monitor real-time and historical power draw to optimize efficiency.').classes('text-xs leading-relaxed mt-1').style('color:var(--muted)')
+                ui.icon('monitoring', size='32px').style('color:var(--brand);opacity:0.55')
+            with ui.column().classes('split-right min-w-0 w-full'):
                 with ui.row().classes('w-full items-center justify-between mb-4 flex-wrap gap-2'):
-                    with ui.column().classes('gap-0'):
-                        chart_title = ui.label('Power Usage — Live').classes('text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest')
-                        chart_cost = ui.label('').classes('text-[11px] font-bold text-emerald-500 hidden')
-                    
+                    with ui.column().classes('gap-0.5'):
+                        chart_title = ui.label('POWER USAGE — LIVE').classes('stat-label')
+                        chart_cost = ui.label('').classes('stitch-mono text-[11px] font-semibold hidden').style('color:var(--positive)')
+
                     def on_filter_change(e):
                         chart_filter['value'] = e.value
-                        chart_title.set_text(f'Power Usage — {e.value}')
+                        chart_title.set_text(f'POWER USAGE — {e.value.upper()}')
                         if e.value == 'Live':
                             chart_cost.classes(add='hidden')
                         else:
                             chart_cost.classes(remove='hidden')
-                        
-                    ui.toggle(['Live', 'Day', 'Week', 'Month'], value='Live', on_change=on_filter_change).props('unelevated size=sm rounded').classes('bg-slate-100 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400')
+
+                    ui.toggle(['Live', 'Day', 'Week', 'Month'], value='Live', on_change=on_filter_change).props('unelevated no-caps size=sm')
 
                 area_chart = ui.echart({
                     'tooltip': {
                         'trigger': 'axis',
-                        'backgroundColor': 'rgba(15, 23, 42, 0.75)',
-                        'borderColor': 'rgba(255, 255, 255, 0.1)',
-                        'textStyle': {'color': '#f8fafc', 'fontFamily': 'Inter', 'fontSize': 12}
+                        'backgroundColor': 'rgba(7, 6, 12, 0.88)',
+                        'borderColor': 'rgba(255, 255, 255, 0.12)',
+                        'textStyle': {'color': '#f3f3f7', 'fontFamily': 'Google Sans Code, monospace', 'fontSize': 12}
                     },
-                    'legend':  {'data': ['Power (W)'], 'textStyle': {'color': '#94a3b8'}, 'top': 0, 'right': 0},
+                    'legend':  {'data': ['Power (W)'], 'textStyle': {'color': '#8a8a94', 'fontFamily': 'Google Sans Code, monospace', 'fontSize': 11}, 'top': 0, 'right': 0},
                     'grid':    {'left': '3%', 'right': '4%', 'bottom': '3%', 'containLabel': True},
                     'xAxis':   [{'type': 'category', 'boundaryGap': False, 'data': [],
-                                 'axisLabel': {'color': '#94a3b8', 'rotate': 35},
-                                 'splitLine': {'show': True, 'lineStyle': {'color': 'rgba(255,255,255,0.05)'}} }],
+                                 'axisLabel': {'color': '#8a8a94', 'fontFamily': 'Google Sans Code, monospace', 'fontSize': 10, 'rotate': 35},
+                                 'axisLine': {'lineStyle': {'color': 'rgba(138,138,148,0.22)'}},
+                                 'splitLine': {'show': False}}],
                     'yAxis':   [{'type': 'value', 'name': 'Watts',
-                                 'nameTextStyle': {'color': '#94a3b8'},
-                                 'axisLabel': {'color': '#94a3b8'},
-                                 'splitLine': {'show': True, 'lineStyle': {'color': 'rgba(255,255,255,0.05)'}} }],
-                    'series':  [{'name': 'Power (W)', 'type': 'line', 'smooth': True,
+                                 'nameTextStyle': {'color': '#8a8a94', 'fontFamily': 'Google Sans Code, monospace', 'fontSize': 10},
+                                 'axisLabel': {'color': '#8a8a94', 'fontFamily': 'Google Sans Code, monospace', 'fontSize': 10},
+                                 'splitLine': {'show': True, 'lineStyle': {'color': 'rgba(138,138,148,0.16)', 'type': 'dashed'}} }],
+                    'series':  [{'name': 'Power (W)', 'type': 'line', 'smooth': 0.3,
                                  'lineStyle': {
-                                     'color': '#8b5cf6',
-                                     'width': 3,
-                                     'shadowColor': 'rgba(139, 92, 246, 0.5)',
-                                     'shadowBlur': 10
+                                     'color': '#6256f9',
+                                     'width': 2.5,
                                  },
                                  'areaStyle': {'color': {
                                      'type': 'linear', 'x': 0, 'y': 0, 'x2': 0, 'y2': 1,
                                      'colorStops': [
-                                         {'offset': 0, 'color': 'rgba(139, 92, 246, 0.4)'},
-                                         {'offset': 1, 'color': 'rgba(139, 92, 246, 0.0)'},
+                                         {'offset': 0, 'color': 'rgba(98, 86, 249, 0.24)'},
+                                         {'offset': 0.7, 'color': 'rgba(14, 218, 247, 0.08)'},
+                                         {'offset': 1, 'color': 'rgba(98, 86, 249, 0.0)'},
                                      ],
                                  }},
-                                 'itemStyle': {'color': '#8b5cf6', 'borderColor': '#fff', 'borderWidth': 2},
+                                 'itemStyle': {'color': '#4f44e1', 'borderColor': '#ffffff', 'borderWidth': 2},
                                  'symbolSize': 6,
                                  'data': []}],
                 }).classes('w-full h-[300px]')

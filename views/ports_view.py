@@ -10,16 +10,18 @@ def render_ports_content():
     busy = False
     refreshing = False
     with ui.column().classes('w-full gap-4'):
-        with ui.row().classes('w-full justify-between items-center'):
-            status = ui.label('Loading host sockets…').classes('text-sm').style('color:var(--muted)')
-            refresh_button = ui.button('Refresh', icon='refresh').props('flat no-caps')
-        error_label = ui.label().classes('text-sm text-red-500')
+        with ui.row().classes('w-full justify-between items-center flex-wrap gap-2'):
+            with ui.row().classes('items-center gap-2.5'):
+                ui.label('LIVE HOST').classes('stitch-mono text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full').style('background:var(--brand-soft);color:var(--brand-ink)')
+                status = ui.label('Loading host sockets…').classes('stitch-mono text-xs').style('color:var(--muted)')
+            refresh_button = ui.button('Refresh', icon='refresh').props('flat no-caps dense').classes('stitch-ghost-btn')
+        error_label = ui.label().classes('stitch-mono text-xs').style('color:var(--negative)')
         with ui.card().classes('glass-card w-full p-5 gap-4'):
-            with ui.row().classes('w-full items-center gap-3'):
+            with ui.row().classes('w-full items-center gap-3 flex-wrap'):
                 search = ui.input(placeholder='Search port, process or service').props('outlined dense clearable').classes('flex-1')
-                protocol = ui.toggle(['All', 'TCP', 'UDP'], value='All').props('no-caps dense')
+                protocol = ui.toggle(['All', 'TCP', 'UDP'], value='All').props('unelevated no-caps dense')
             token = ui.input('Service control token', password=True, password_toggle_button=True).props('outlined dense').classes('w-full')
-            ui.label('Controls apply to the entire configured service. Stopped services remain listed.').classes('text-xs').style('color:var(--muted)')
+            ui.label('Controls apply to the entire configured service. Stopped services remain listed.').classes('stitch-mono text-[11px]').style('color:var(--subtle)')
             columns = [dict(name=k, label=label, field=k, align='left', sortable=k != 'actions')
                        for k, label in [('port','Port'),('status','State'),('actions','Control'),('protocol','Protocol'),('service','Service'),('address','Bind address'),('owner','Process / PID')]]
             table = ui.table(columns=columns, rows=[], row_key='id', pagination={'rowsPerPage':15,'sortBy':'port'}).classes('ports-table w-full')

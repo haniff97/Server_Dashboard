@@ -46,14 +46,14 @@ def _plug_chart_options(dev_key: str) -> dict:
         "series": [{
             "data": values,
             "type": "line",
-            "smooth": True,
+            "smooth": 0.3,
             "symbol": "none",
-            "lineStyle": {"color": "#10B981", "width": 2},
+            "lineStyle": {"color": "#6256f9", "width": 2.5},
             "areaStyle": {"color": {
                 "type": "linear", "x": 0, "y": 0, "x2": 0, "y2": 1,
                 "colorStops": [
-                    {"offset": 0, "color": "rgba(16, 185, 129, 0.3)"},
-                    {"offset": 1, "color": "rgba(16, 185, 129, 0.02)"},
+                    {"offset": 0, "color": "rgba(98, 86, 249, 0.25)"},
+                    {"offset": 1, "color": "rgba(98, 86, 249, 0.01)"},
                 ],
             }},
         }],
@@ -190,14 +190,15 @@ def render_plugs_content():
             detail_dialog.open()
 
         # ── 1. Fleet KPI Summary Header ──────────────────────────────────────
-        with ui.card().classes('glass-card w-full p-4 sm:p-6 relative overflow-hidden'):
-            ui.html('<div class="absolute inset-0 bg-gradient-to-r from-emerald-500/10 via-blue-500/5 to-purple-500/10 pointer-events-none"></div>')
-            with ui.row().classes('w-full items-center justify-between flex-wrap gap-4 z-10 relative'):
+        with ui.card().classes('glass-card w-full p-5 sm:p-6 relative overflow-hidden'):
+            ui.element('div').classes('stitch-aurora-bar')
+            with ui.row().classes('w-full items-center justify-between flex-wrap gap-4'):
                 with ui.row().classes('items-center gap-3'):
-                    ui.icon('power', size='md', color='positive').classes('p-2 bg-green-500/10 rounded-2xl')
-                    with ui.column().classes('gap-0'):
-                        ui.label('Smart Plug Fleet').classes('text-2xl font-black tracking-tight text-slate-800 dark:text-white')
-                        ui.label(f'Monitoring {len(tuya_local.DEVICES)} smart plugs across homelab zones').classes('text-xs text-slate-500 dark:text-slate-400')
+                    with ui.element('div').classes('w-10 h-10 rounded-full flex items-center justify-center').style('background:var(--brand-soft);color:var(--brand)'):
+                        ui.icon('power', size='20px')
+                    with ui.column().classes('gap-0.5'):
+                        ui.label('Smart Plug Fleet').classes('text-xl font-medium tracking-tight').style('color:var(--ink)')
+                        ui.label(f'MONITORING {len(tuya_local.DEVICES)} SMART PLUGS · HOMELAB ZONES').classes('stitch-mono text-[10.5px]').style('color:var(--muted)')
 
                 async def handle_turn_all_on():
                     for dk in tuya_local.DEVICES:
@@ -216,46 +217,46 @@ def render_plugs_content():
                     _refresh_plugs()
 
                 with ui.row().classes('items-center gap-2'):
-                    ui.button('Turn All On', icon='bolt', on_click=handle_turn_all_on).props('unelevated rounded outline').classes('text-xs font-bold text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10')
-                    ui.button('Turn Non-Critical Off', icon='power_off', on_click=handle_turn_non_critical_off).props('unelevated rounded outline').classes('text-xs font-bold text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-red-500/10')
+                    ui.button('Turn All On', icon='bolt', on_click=handle_turn_all_on).props('unelevated no-caps').classes('stitch-glow-btn')
+                    ui.button('Turn Non-Critical Off', icon='power_off', on_click=handle_turn_non_critical_off).props('unelevated no-caps').classes('stitch-ghost-btn')
 
-            ui.separator().classes('my-4 bg-slate-200/50 dark:bg-slate-800/50')
+            ui.separator().classes('my-4')
 
-            with ui.grid().classes('w-full grid-cols-2 lg:grid-cols-4 gap-4'):
+            with ui.grid().classes('w-full grid-cols-2 lg:grid-cols-4 gap-3'):
                 # 1. Total Fleet Power
-                with ui.column().classes('p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800/60'):
-                    ui.label('FLEET LIVE LOAD').classes('text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider')
-                    with ui.row().classes('items-baseline gap-1 mt-1'):
-                        fleet_watts_label = ui.label('0.0').classes('text-2xl sm:text-3xl font-black text-amber-500')
-                        ui.label('W').classes('text-xs font-bold text-slate-400')
-                    fleet_kw_label = ui.label('0.000 kW combined').classes('text-[10px] text-slate-400')
+                with ui.column().classes('p-3.5 rounded-xl gap-1').style('background:var(--inset);border:1px solid var(--stroke)'):
+                    ui.label('FLEET LIVE LOAD').classes('stat-label')
+                    with ui.row().classes('items-baseline gap-1 mt-0.5'):
+                        fleet_watts_label = ui.label('0.0').classes('text-2xl sm:text-3xl font-medium stitch-mono').style('color:var(--brand)')
+                        ui.label('W').classes('stitch-mono text-xs').style('color:var(--muted)')
+                    fleet_kw_label = ui.label('0.000 kW combined').classes('stitch-mono text-[10.5px]').style('color:var(--subtle)')
 
                 # 2. Active Devices
-                with ui.column().classes('p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800/60'):
-                    ui.label('ACTIVE DEVICES').classes('text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider')
-                    with ui.row().classes('items-baseline gap-1 mt-1'):
-                        fleet_active_label = ui.label(f'0 / {len(tuya_local.DEVICES)}').classes('text-2xl sm:text-3xl font-black text-emerald-500')
-                        ui.label('ONLINE').classes('text-[10px] font-bold text-slate-400')
+                with ui.column().classes('p-3.5 rounded-xl gap-1').style('background:var(--inset);border:1px solid var(--stroke)'):
+                    ui.label('ACTIVE DEVICES').classes('stat-label')
+                    with ui.row().classes('items-baseline gap-1.5 mt-0.5'):
+                        fleet_active_label = ui.label(f'0 / {len(tuya_local.DEVICES)}').classes('text-2xl sm:text-3xl font-medium stitch-mono').style('color:var(--positive)')
+                        ui.label('ONLINE').classes('stitch-mono text-[10px]').style('color:var(--muted)')
 
                 # 3. Today's Energy & Cost
-                with ui.column().classes('p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800/60'):
-                    ui.label('TODAY ACCUMULATED').classes('text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider')
-                    with ui.row().classes('items-baseline gap-2 mt-1'):
-                        fleet_today_kwh_label = ui.label('0.00 kWh').classes('text-xl sm:text-2xl font-black text-blue-500')
-                        fleet_today_cost_label = ui.label('RM 0.00').classes('text-xs font-bold text-slate-600 dark:text-slate-300')
-                    ui.label('Domestic General · monitored estimate').classes('text-[10px] text-slate-400')
+                with ui.column().classes('p-3.5 rounded-xl gap-1').style('background:var(--inset);border:1px solid var(--stroke)'):
+                    ui.label('TODAY ACCUMULATED').classes('stat-label')
+                    with ui.row().classes('items-baseline gap-2 mt-0.5'):
+                        fleet_today_kwh_label = ui.label('0.00 kWh').classes('text-xl sm:text-2xl font-medium stitch-mono').style('color:var(--ink)')
+                        fleet_today_cost_label = ui.label('RM 0.00').classes('stitch-mono text-xs font-semibold').style('color:var(--positive)')
+                    ui.label('Domestic General · TNB estimate').classes('stitch-mono text-[10px]').style('color:var(--subtle)')
 
                 # 4. Top Consumer
-                with ui.column().classes('p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800/60'):
-                    ui.label('TOP CONSUMER').classes('text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider')
-                    top_device_name_label = ui.label('—').classes('text-sm sm:text-base font-bold text-slate-800 dark:text-white truncate mt-1')
-                    top_device_watt_label = ui.label('— W draw').classes('text-[11px] font-bold text-orange-500')
+                with ui.column().classes('p-3.5 rounded-xl gap-1').style('background:var(--inset);border:1px solid var(--stroke)'):
+                    ui.label('TOP CONSUMER').classes('stat-label')
+                    top_device_name_label = ui.label('—').classes('text-sm sm:text-base font-medium truncate mt-0.5').style('color:var(--ink)')
+                    top_device_watt_label = ui.label('— W draw').classes('stitch-mono text-[11px] font-semibold').style('color:var(--magenta)')
 
         # ── 2. Filter & Search Toolbar ───────────────────────────────────────
-        with ui.card().classes('glass-card w-full p-3 sm:p-4'):
+        with ui.card().classes('glass-card w-full p-3.5 sm:p-4'):
             with ui.row().classes('w-full items-center justify-between flex-wrap gap-3'):
                 with ui.row().classes('items-center gap-1.5 flex-wrap'):
-                    ui.label('Zone:').classes('text-xs font-bold text-slate-400 uppercase mr-1')
+                    ui.label('ZONE').classes('stat-label mr-1')
                     distinct_zones = ['All'] + sorted(list(set(cfg.get('zone', 'Homelab') for cfg in tuya_local.DEVICES.values())))
                     zone_btns = {}
                     for z in distinct_zones:
@@ -270,7 +271,7 @@ def render_plugs_content():
                                 _apply_filters()
                             return _click
                         btn = ui.button(z, on_click=make_zone_click(z)).props(
-                            f"{'color=primary unelevated' if z == 'All' else 'color=grey flat'} rounded size=sm"
+                            f"{'color=primary unelevated' if z == 'All' else 'color=grey flat'} no-caps size=sm"
                         ).classes('filter-chip-btn')
                         zone_btns[z] = btn
 
@@ -279,7 +280,7 @@ def render_plugs_content():
                         ['All', 'Active ON', 'Idle / OFF', 'Protected Critical'],
                         value='All',
                         on_change=lambda e: (active_status.update({'val': e.value}), _apply_filters())
-                    ).props('unelevated size=sm rounded').classes('bg-slate-100 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400')
+                    ).props('unelevated no-caps size=sm')
 
                     def on_search_change(e):
                         search_query['val'] = (e.value or '').strip().lower()
@@ -288,7 +289,7 @@ def render_plugs_content():
                     ui.input(placeholder='Search plug...', on_change=on_search_change).props('dense outlined rounded clearable').classes('w-full sm:w-44 text-xs')
 
         # ── 3. Scalable Responsive Plug Grid ─────────────────────────────────
-        cards_grid = ui.grid().classes('w-full gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3')
+        cards_grid = ui.grid().classes('w-full gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3')
 
         with cards_grid:
             for dev_key, cfg in tuya_local.DEVICES.items():
@@ -299,29 +300,29 @@ def render_plugs_content():
                 is_on = s["switch"] if s else False
 
                 with ui.element('div').classes('w-full') as card_wrapper:
-                    card_cls = f"plug-card-modern p-4 flex flex-col gap-3 {'plug-active' if is_on else ''} {'plug-critical' if is_crit else ''}"
+                    card_cls = f"plug-card-modern flex flex-col justify-between gap-3 h-full {'plug-active' if is_on else ''} {'plug-critical' if is_crit else ''}"
                     with ui.card().classes(card_cls) as card_el:
 
-                        # Header: Icon + Name + Zone + Critical Badge + Pulse Dot
-                        with ui.row().classes('items-center justify-between w-full'):
-                            with ui.row().classes('items-center gap-3 overflow-hidden'):
-                                with ui.element('div').classes('p-2 rounded-lg bg-slate-100 dark:bg-slate-800/50 flex items-center justify-center'):
-                                    icon_el = ui.icon(cfg.get('icon', 'power'), size='sm').classes('text-primary')
-                                with ui.column().classes('gap-0 overflow-hidden'):
-                                    ui.label(cfg["name"]).classes('text-sm font-bold text-slate-800 dark:text-white truncate')
-                                    with ui.row().classes('items-center gap-1.5'):
-                                        ui.label(cfg.get('zone', 'Homelab')).classes('text-[10px] text-slate-400 font-medium')
-                                        if is_crit:
-                                            ui.badge('🔒 Protected', color='negative').props('dense rounded').classes('text-[9px] font-bold ml-1')
+                        # Header: Icon + Name + Zone + Pulse Dot (non-wrapping)
+                        with ui.row().classes('items-start justify-between w-full no-wrap gap-2'):
+                            with ui.row().classes('items-center gap-2.5 min-w-0 flex-1 no-wrap'):
+                                with ui.element('div').classes('w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0').style('background:var(--inset);border:1px solid var(--stroke)'):
+                                    icon_el = ui.icon(cfg.get('icon', 'power'), size='18px').style('color:var(--brand)')
+                                with ui.column().classes('gap-0.5 min-w-0 flex-1'):
+                                    ui.label(cfg["name"]).classes('text-sm font-medium truncate w-full').style('color:var(--ink)')
+                                    ui.label(f"{cfg.get('zone', 'Homelab')} · {cfg.get('ip', 'LAN')}").classes('stitch-mono text-[10px] truncate').style('color:var(--subtle)')
+                                    if is_crit:
+                                        with ui.element('div').classes('stitch-protected-pill mt-1'):
+                                            ui.icon('lock', size='11px')
+                                            ui.label('Protected')
 
-                            with ui.row().classes('items-center gap-2 flex-shrink-0'):
-                                dot_el = ui.element('span').classes('pulse-dot-online' if ok else 'pulse-dot-offline')
+                            dot_el = ui.element('span').classes(f"mt-1.5 flex-shrink-0 {'pulse-dot-online' if ok else 'pulse-dot-offline'}")
 
                         # Body: Wattage and Switch
-                        with ui.row().classes('items-center justify-between w-full mt-1 bg-slate-50 dark:bg-slate-900/40 p-3 rounded-xl border border-slate-100 dark:border-slate-800/50'):
+                        with ui.row().classes('items-center justify-between w-full p-3 rounded-xl').style('background:var(--inset);border:1px solid var(--stroke)'):
                             with ui.row().classes('items-baseline gap-1'):
-                                watts_val_label = ui.label('0.0').classes('text-2xl font-black text-slate-800 dark:text-white font-mono tracking-tight')
-                                ui.label('W').classes('text-xs font-bold text-slate-400')
+                                watts_val_label = ui.label('0.0').classes('text-2xl font-medium stitch-mono').style('color:var(--ink)')
+                                ui.label('W').classes('stitch-mono text-xs font-medium').style('color:var(--subtle)')
 
                             # Power Switch Button
                             def make_toggle(dk=dev_key, crit=is_crit):
@@ -354,24 +355,24 @@ def render_plugs_content():
                             switch_btn = ui.button(
                                 "● ON" if is_on else "○ OFF",
                                 on_click=make_toggle(dev_key, is_crit)
-                            ).classes(f"plug-switch-btn {'plug-switch-on' if is_on else 'plug-switch-off'}")
+                            ).props('unelevated no-caps dense').classes(f"plug-switch-btn {'plug-switch-on' if is_on else 'plug-switch-off'}")
 
                         # Footer: Metrics Strip & Details Button
-                        with ui.row().classes('w-full items-center justify-between mt-1 gap-2 flex-wrap'):
+                        with ui.row().classes('w-full items-center justify-between pt-2 mt-auto gap-2 flex-wrap').style('border-top:1px solid var(--stroke)'):
                             with ui.row().classes('items-center gap-3'):
                                 with ui.row().classes('items-center gap-1'):
-                                    v_label = ui.label('—').classes('text-[11px] font-bold font-mono text-slate-600 dark:text-slate-300')
-                                    ui.label('V').classes('text-[9px] text-slate-400 font-bold')
+                                    v_label = ui.label('—').classes('stitch-mono text-[11px] font-semibold').style('color:var(--ink)')
+                                    ui.label('V').classes('stitch-mono text-[9px]').style('color:var(--subtle)')
                                 with ui.row().classes('items-center gap-1'):
-                                    ma_label = ui.label('—').classes('text-[11px] font-bold font-mono text-slate-600 dark:text-slate-300')
-                                    ui.label('mA').classes('text-[9px] text-slate-400 font-bold')
+                                    ma_label = ui.label('—').classes('stitch-mono text-[11px] font-semibold').style('color:var(--ink)')
+                                    ui.label('mA').classes('stitch-mono text-[9px]').style('color:var(--subtle)')
                                 with ui.row().classes('items-center gap-1'):
-                                    kwh_label = ui.label('0.00').classes('text-[11px] font-bold font-mono text-emerald-600 dark:text-emerald-400')
-                                    ui.label('kWh').classes('text-[9px] text-slate-400 font-bold')
+                                    kwh_label = ui.label('0.00').classes('stitch-mono text-[11px] font-semibold').style('color:var(--positive)')
+                                    ui.label('kWh').classes('stitch-mono text-[9px]').style('color:var(--subtle)')
                                 with ui.row().classes('items-center gap-1'):
-                                    rm_label = ui.label('RM 0.00').classes('text-[11px] font-bold font-mono text-blue-600 dark:text-blue-400')
+                                    rm_label = ui.label('RM 0.00').classes('stitch-mono text-[11px] font-semibold').style('color:var(--brand)')
 
-                            ui.button('Details →', on_click=lambda dk=dev_key: open_detail_modal(dk)).props('flat rounded dense').classes('text-[10px] font-bold text-primary hover:bg-primary/10 px-2 py-1 ml-auto')
+                            ui.button('Details ↗', on_click=lambda dk=dev_key: open_detail_modal(dk)).props('flat no-caps dense').classes('stitch-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full ml-auto').style('color:var(--brand)')
 
                     cards_data[dev_key] = {
                         'wrapper': card_wrapper,
@@ -434,7 +435,7 @@ def render_plugs_content():
             total_kwh_sum += dev_kwh
             total_cost_sum += dev_rm
 
-            data['dot_el'].classes(replace='pulse-dot-online' if ok else 'pulse-dot-offline')
+            data['dot_el'].classes(replace=f"mt-1.5 flex-shrink-0 {'pulse-dot-online' if ok else 'pulse-dot-offline'}")
 
             if s:
                 on = s.get("switch", False)

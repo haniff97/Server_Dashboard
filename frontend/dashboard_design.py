@@ -347,237 +347,662 @@ def mock_get_today_summary(dev_id: str) -> dict:
     }
 
 # ─────────────────────────────────────────────────────────────────────────────
-#  SHARED STYLES
+#  SHARED STYLES — Stitch Loop Aesthetic (Cool Architectural + Blurple + Aurora)
 # ─────────────────────────────────────────────────────────────────────────────
 def add_common_styles():
     ui.add_head_html(r'''
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600;700&family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
         :root {
-            --canvas:#f3f5f8; --surface:#ffffff; --inset:#f7f9fc;
-            --stroke:#e2e8f0; --hover-stroke:#c1cedc;
-            --ink:#172437; --muted:#607087; --subtle:#687991;
-            --brand:#087f8c; --brand-soft:#e7f5f6; --brand-ink:#076773;
-            --shadow:0 3px 6px rgba(26,45,72,.025),0 12px 32px rgba(26,45,72,.035);
-            --q-primary:#087f8c; --q-secondary:#6557b8; --q-accent:#a66328;
-            --q-positive:#16805e; --q-warning:#b77915; --q-negative:#c23d58;
+            --canvas: #f2f3f5;
+            --sidebar: #f7f8fa;
+            --surface: #ffffff;
+            --inset: #f4f5f8;
+            --stroke: #e4e6ec;
+            --hover-stroke: #c7cbd8;
+            --ink: #07060c;
+            --muted: #616066;
+            --subtle: #8a8a94;
+            --brand: #4f44e1;
+            --brand-mid: #6256f9;
+            --brand-soft: #eeedfd;
+            --brand-ink: #4338ca;
+            --magenta: #9333ea;
+            --cyan: #0ea5e9;
+            --positive: #059669;
+            --positive-soft: #ecfdf5;
+            --warning: #d97706;
+            --warning-soft: #fffbeb;
+            --negative: #e11d48;
+            --negative-soft: #fff1f2;
+            --shadow: 0 1px 2px rgba(7, 6, 12, 0.035), 0 6px 18px rgba(7, 6, 12, 0.03);
+            --shadow-pill: 0 2px 10px rgba(7, 6, 12, 0.06), 0 1px 2px rgba(7, 6, 12, 0.04);
+            --aurora-bg: #f7f8fa;
+            --aurora-line: #4f44e1;
+            --font-sans: 'Google Sans Flex', 'Inter', system-ui, -apple-system, sans-serif;
+            --font-mono: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+            --q-primary: #4f44e1;
+            --q-secondary: #9333ea;
+            --q-accent: #0ea5e9;
+            --q-positive: #059669;
+            --q-warning: #d97706;
+            --q-negative: #e11d48;
         }
+
         body.body--dark {
-            --canvas:#101720; --surface:#192330; --inset:#202d3d;
-            --stroke:#2b3a4e; --hover-stroke:#405671;
-            --ink:#edf3fa; --muted:#a6b5c9; --subtle:#99aac0;
-            --brand:#6dd5de; --brand-soft:#203d48; --brand-ink:#9ce7ed;
-            --shadow:0 10px 30px rgba(0,0,0,.12);
-            --q-primary:#6dd5de!important; --q-secondary:#b5a7f4!important; --q-accent:#e5b180!important;
-            --q-positive:#65d5ae!important; --q-warning:#edc478!important; --q-negative:#f18ca2!important;
-            color-scheme:dark;
+            --canvas: #09090d;
+            --sidebar: #111117;
+            --surface: #1a1b24;
+            --inset: #232431;
+            --stroke: #323446;
+            --hover-stroke: #494c66;
+            --ink: #f4f4f8;
+            --muted: #a1a3b5;
+            --subtle: #787a8f;
+            --brand: #8178ff;
+            --brand-mid: #6256f9;
+            --brand-soft: #252248;
+            --brand-ink: #c8c4ff;
+            --magenta: #c084fc;
+            --cyan: #38bdf8;
+            --positive: #34d399;
+            --positive-soft: rgba(16, 185, 129, 0.16);
+            --warning: #fbbf24;
+            --warning-soft: rgba(245, 158, 11, 0.16);
+            --negative: #fb7185;
+            --negative-soft: rgba(244, 63, 94, 0.16);
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+            --shadow-pill: 0 4px 16px rgba(0, 0, 0, 0.5);
+            --aurora-bg: #20212d;
+            --aurora-line: #8178ff;
+            --q-primary: #8178ff !important;
+            --q-secondary: #c084fc !important;
+            --q-accent: #38bdf8 !important;
+            --q-positive: #34d399 !important;
+            --q-warning: #fbbf24 !important;
+            --q-negative: #fb7185 !important;
+            color-scheme: dark;
         }
-        body { font-family:'Inter',system-ui,sans-serif; background:var(--canvas); color:var(--ink);
-            min-height:100vh; -webkit-font-smoothing:antialiased; }
-        .glass-card, .plug-card, .plug-card-modern, .split-card, .iot-plug-tile {
-            background:var(--surface); border:1px solid var(--stroke);
-            border-radius:20px; box-shadow:var(--shadow); transition:border-color .18s ease;
-        }
-        .glass-card:hover, .plug-card-modern:hover, .iot-plug-tile:hover {
-            border-color:var(--hover-stroke); transform:none;
-        }
-        .plug-card, .plug-card-modern, .split-card { overflow:hidden; }
-        .iot-plug-tile { border-radius:16px; padding:14px; background:var(--inset); box-shadow:none; }
-        .glass-header { background:color-mix(in srgb,var(--canvas) 92%,transparent);
-            backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
-            border-bottom:1px solid var(--stroke); color:var(--ink); }
-        .dark-highlight-card { background:linear-gradient(125deg,#0c5361,#153349);
-            color:#f0fdfa; border:1px solid #285266; border-radius:20px; box-shadow:var(--shadow); }
-        .split-card { display:flex; }
-        .split-left { background:var(--brand-soft); color:var(--brand-ink); padding:24px; flex:1; }
-        .split-right { background:var(--surface); padding:24px; flex:2; }
-        .plug-stat-strip, .plug-energy-row { display:flex; flex-wrap:wrap; gap:16px;
-            background:var(--inset); padding:16px 18px; border-radius:14px; }
-        .plug-stat-strip { align-items:center; }
-        .plug-inner-card { background:var(--inset); border:1px solid var(--stroke);
-            border-radius:14px; padding:16px 18px; margin-top:12px; }
-        .plug-stat-num, .stat-value { font-size:1.5rem; font-weight:700; line-height:1.2; color:var(--ink); }
-        .stat-value { color:var(--brand); }
-        .plug-stat-lbl, .stat-label, .plug-section-title { font-size:11px; font-weight:600;
-            color:var(--muted); letter-spacing:.06em; text-transform:uppercase; }
-        .plug-section-title { margin-bottom:10px; }
-        .plug-sep { width:1px; height:36px; background:var(--stroke); }
-        .plug-card-modern.plug-active, .plug-card.plug-on { border-color:color-mix(in srgb,var(--brand) 35%,var(--stroke)); }
-        .plug-card-modern.plug-critical { border-left:3px solid var(--q-warning); }
-        .plug-switch-btn, .plug-toggle, .plug-ctrl-btn, .plug-led-btn, .filter-chip-btn {
-            font-family:inherit!important; border-radius:10px!important; font-weight:600!important;
-            box-shadow:none!important; letter-spacing:0!important;
-        }
-        .plug-switch-btn { padding:7px 16px!important; font-size:12px!important; }
-        .plug-switch-on, .plug-toggle-on { background:var(--brand-soft)!important;
-            color:var(--brand-ink)!important; border:1px solid color-mix(in srgb,var(--brand) 25%,transparent)!important; }
-        .plug-switch-off, .plug-toggle-off { background:var(--inset)!important; color:var(--muted)!important;
-            border:1px solid var(--stroke)!important; }
-        .plug-switch-warn, .plug-toggle-warn { background:var(--q-negative)!important; color:var(--canvas)!important; }
-        .plug-toggle { width:100%; padding:14px 0!important; }
-        .plug-ctrl-btn, .plug-led-btn { background:var(--inset)!important; color:var(--ink)!important;
-            border:1px solid var(--stroke)!important; padding:9px 14px!important; font-size:12px!important; }
-        .plug-led-btn { flex:1; min-width:70px; }
-        .plug-ctrl-btn:hover, .plug-led-btn:hover { border-color:var(--brand)!important; }
-        .filter-chip-btn { padding:4px 12px!important; font-size:12px!important; }
-        .pulse-dot-online, .pulse-dot-offline, .dot-ok, .dot-err {
-            display:inline-block; width:8px; height:8px; border-radius:50%; box-shadow:none; }
-        .pulse-dot-online, .dot-ok { background:var(--q-positive); }
-        .pulse-dot-offline, .dot-err { background:var(--q-negative); }
-        .plug-warn-banner { display:none; background:var(--brand-soft); color:var(--ink);
-            border:1px solid var(--q-warning); border-radius:12px; padding:12px 16px; margin-top:10px; font-size:12px; }
-        .plug-warn-banner.visible { display:block; }
-        .q-btn-group { background:var(--inset)!important; padding:4px; border:1px solid var(--stroke)!important;
-            border-radius:14px!important; box-shadow:none!important; }
-        body .q-btn-group .q-btn { color:var(--muted)!important; border-radius:10px!important;
-            font-weight:600!important; font-size:12px; letter-spacing:0; }
-        body .q-btn-group .q-btn.bg-primary { background:var(--surface)!important;
-            color:var(--brand-ink)!important; box-shadow:0 2px 5px rgba(0,0,0,.07)!important; }
-        .q-btn { font-variant-numeric:tabular-nums; }
-        .glass-card .q-linear-progress__model { opacity:.28; }
-        .glass-card .q-linear-progress__track { opacity:.08; }
-        .glass-card .q-separator { background:var(--stroke)!important; }
-        .q-btn:focus-visible { outline:2px solid var(--brand); outline-offset:3px; }
-        .q-field--outlined .q-field__control { border-radius:12px!important; background:var(--inset); }
-        .q-field--outlined .q-field__control:before { border-color:var(--stroke)!important; background:transparent!important; }
-        .q-field:hover .q-field__control:before { border-color:var(--hover-stroke)!important; }
-        .glass-menu { background:var(--surface)!important; color:var(--ink)!important;
-            border:1px solid var(--stroke)!important; border-radius:14px!important; box-shadow:var(--shadow)!important; padding:4px; }
-        .glass-menu .q-item { border-radius:9px; margin:2px; }
-        .glass-menu .q-item:hover, .glass-menu .q-item--active { background:var(--brand-soft)!important; color:var(--brand-ink)!important; }
-        /* Existing utility colors use matching contrast in either theme. */
-        [class~="text-slate-400"], [class~="text-slate-500"], [class~="text-slate-600"] { color:var(--muted)!important; }
-        [class~="text-slate-700"], [class~="text-slate-800"], [class~="text-slate-900"] { color:var(--ink)!important; }
-        [class~="text-blue-500"], [class~="text-blue-600"] { color:var(--brand)!important; }
-        [class~="text-emerald-500"], [class~="text-teal-600"] { color:var(--q-positive)!important; }
-        [class~="text-amber-500"], [class~="text-orange-500"] { color:var(--q-warning)!important; }
-        [class~="text-rose-500"] { color:var(--q-negative)!important; }
-        [class~="text-purple-700"] { color:var(--q-secondary)!important; }
-        .glass-card [class~="bg-slate-200"], .glass-header [class~="bg-slate-200"] { background:var(--inset)!important; }
-        .animate-pulse { animation:none!important; }
-        .hover\:scale-\[1\.02\]:hover { transform:none!important; }
-        @media (prefers-reduced-motion:reduce) { * { transition:none!important; animation:none!important; } }
 
+        body {
+            font-family: var(--font-sans);
+            background: var(--canvas);
+            color: var(--ink);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
 
-        /* Horizon: one accent, quiet surfaces, generous typography. */
-        :root { --canvas:#f4f5f7; --surface:#ffffff; --inset:#f6f7f9; --stroke:#e5e8ed;
-            --ink:#202935; --muted:#687482; --brand:#426caa; --brand-soft:#edf2f9; --brand-ink:#345d95;
-            --shadow:0 3px 14px rgba(25,40,65,.025); }
-        body.body--dark { --canvas:#101317; --surface:#1a1f26; --inset:#212831; --stroke:#303842;
-            --ink:#eef1f5; --muted:#a1acb9; --brand:#a8c4ed; --brand-soft:#2b3a4e; --brand-ink:#c2d6f5;
-            --shadow:none; --q-primary:#a8c4ed!important; --q-positive:#80c1a7!important; }
-        body .glass-card, body .plug-card-modern, body .split-card {
-            background:var(--surface)!important; border:1px solid var(--stroke)!important;
-            border-radius:20px; box-shadow:var(--shadow)!important;
+        .stitch-mono {
+            font-family: var(--font-mono) !important;
+            font-variant-numeric: tabular-nums;
         }
-        .q-layout__section--marginal.app-topbar { background:var(--canvas); color:var(--ink); }
-        .app-topbar { height:88px; padding:18px max(24px,calc((100vw - 1240px)/2)); border-bottom:1px solid var(--stroke); box-shadow:none; }
-        .brand-symbol { width:37px; height:37px; border-radius:12px; background:var(--ink);
-            color:var(--surface); display:grid; place-items:center; }
-        .brand-name { font-size:21px; font-weight:650; letter-spacing:-.8px; line-height:1.1; }
-        .brand-caption { color:var(--muted); font-size:8px; font-weight:600; letter-spacing:1.5px; margin-top:5px; }
-        .shell-update { font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; }
-        .theme-button { color:var(--muted); background:var(--surface); border:1px solid var(--stroke); }
-        body .workspace-nav.q-btn-group { display:flex; gap:4px; background:var(--inset)!important;
-            padding:5px; border:1px solid var(--stroke)!important; border-radius:14px!important; box-shadow:none!important; }
-        body .workspace-nav.q-btn-group .q-btn { min-height:37px; padding:0 20px;
-            border-radius:9px!important; font-size:12px; font-weight:500!important; }
-        body .workspace-nav.q-btn-group .q-btn.bg-primary { background:var(--surface)!important;
-            --q-primary:var(--surface)!important; color:var(--ink)!important; box-shadow:0 2px 5px rgba(0,0,0,.05)!important; }
-        body .workspace-nav .q-btn .q-btn__content,
-        body .workspace-nav .q-btn .q-btn__content * { color:var(--ink)!important; }
-        .q-page-container { padding-top:88px!important; }
-        .q-page { min-height:calc(100vh - 88px)!important; }
-        .q-page > .nicegui-content { padding:0; }
-        .dashboard-main { width:100%; max-width:1288px; margin:0 auto; padding:34px 24px 48px; gap:28px; }
-        .page-heading { padding-bottom:0; }
-        .page-eyebrow { font-size:9px; color:var(--muted); font-weight:600; letter-spacing:1.6px; margin-bottom:4px; }
-        .page-title { font-size:36px; font-weight:600; letter-spacing:-1.5px; color:var(--ink); line-height:1.2; }
-        .page-description { font-size:13px; color:var(--muted); margin-top:5px; }
-        .resource-grid { grid-template-columns:1.1fr 1fr 1fr 1fr; padding:0!important; gap:0!important; overflow:hidden; }
-        .resource-cell { padding:25px 28px; gap:12px; min-height:248px; border-right:1px solid var(--stroke); }
-        .resource-cell:last-child { border-right:0; }
-        .resource-cpu { --resource-accent:#2563eb; align-items:center;
-            background:color-mix(in srgb,var(--resource-accent) 8%,var(--surface)); }
-        .resource-memory { --resource-accent:#7c3aed; }
-        .resource-nvme { --resource-accent:#b45309; }
-        .resource-hdd { --resource-accent:#059669; }
-        body.body--dark .resource-cpu { --resource-accent:#60a5fa; }
-        body.body--dark .resource-memory { --resource-accent:#a78bfa; }
-        body.body--dark .resource-nvme { --resource-accent:#fbbf24; }
-        body.body--dark .resource-hdd { --resource-accent:#34d399; }
-        .resource-cell { --q-primary:var(--resource-accent)!important; }
-        .resource-cell .metric-number, .resource-cell .dial-value,
-        .resource-cell .metric-icon { color:var(--resource-accent); }
-        .resource-cell .metric-icon { opacity:1; }
-        .metric-heading { font-size:12px; font-weight:600; color:var(--muted); }
-        .metric-icon { color:var(--muted); opacity:.65; }
-        .metric-reading { margin-top:13px; margin-bottom:3px; }
-        .metric-number { font-size:43px; font-weight:550; letter-spacing:-2px; line-height:1.2;
-            font-variant-numeric:tabular-nums; color:var(--ink); }
-        .metric-caption, .metric-footnote { font-size:11px; color:var(--muted); line-height:1.5; font-variant-numeric:tabular-nums; }
-        .metric-footnote { padding-top:9px; margin-top:auto; }
-        .cpu-dial { position:relative; margin:6px auto 2px; width:112px; height:112px; }
-        .dial-value { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-            font-size:24px; font-weight:600; letter-spacing:-1px; color:var(--ink); }
-        .metric-bar { height:8px; border-radius:2px; margin-top:4px; }
-        .resource-cell .q-linear-progress__model { opacity:1; }
-        .resource-cell .q-linear-progress__track { opacity:.08; }
-        .sensor-card { padding:22px!important; min-height:172px; gap:14px; }
-        body .sensor-card .q-badge.bg-positive { --q-positive:var(--inset); color:var(--muted)!important; padding:4px 8px; }
-        .room-readings { margin-top:5px; }
-        .room-temperature { font-size:43px; font-weight:500; letter-spacing:-2px; line-height:1.1; color:var(--ink); }
-        .room-caption { font-size:8px; font-weight:600; letter-spacing:1px; color:var(--muted); }
-        .room-secondary { color:var(--muted); padding-bottom:3px; }
-        .room-detail { font-size:12px; font-variant-numeric:tabular-nums; }
-        .quick-device-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-        body .fleet-overview { padding:22px!important; }
-        .iot-plug-tile { background:var(--inset); border-radius:12px; padding:15px!important; gap:14px; box-shadow:none; }
-        .iot-plug-tile .q-btn { background:var(--surface)!important; color:var(--ink)!important;
-            border:1px solid var(--stroke); border-radius:8px; min-width:48px; box-shadow:none; }
-        .iot-plug-tile .q-icon { color:var(--muted)!important; }
-        .iot-plug-tile .q-label[class~="text-teal-600"] { color:var(--ink)!important; }
-        .analysis-panel { margin-top:0!important; padding:18px 22px!important; border-left:1px solid var(--stroke)!important; }
-        .analysis-panel .q-label { font-size:12px; }
-        .analysis-panel .q-label:first-child { text-transform:none; letter-spacing:0; font-weight:600; }
-        .ports-table { background:var(--surface)!important; color:var(--ink); box-shadow:none; }
-        .ports-table th { color:var(--muted); font-size:11px; font-weight:600; }
-        .ports-table td { font-size:12px; border-color:var(--stroke)!important; }
-        .ports-table td:nth-child(1), .ports-table td:nth-child(5) { font-family:ui-monospace,monospace; }
-        .ports-table td:last-child { white-space:normal; min-width:220px; max-width:420px; }
-        .ports-table .q-table__bottom { color:var(--muted); border-color:var(--stroke); }
-        .energy-summary { min-height:172px; }
-        .energy-number { color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:-1.2px; font-size:43px; }
-        .split-left { flex:0 0 200px; padding:24px; }
-        .split-left .text-3xl { font-size:25px; font-weight:600; }
-        .plug-card-modern { padding:20px!important; }
-        .plug-card-modern.plug-active { border-color:var(--stroke)!important; }
-        .plug-card-modern.plug-critical { border-left:1px solid var(--stroke)!important; }
-        .plug-card-modern .text-[8px] { font-size:9px; }
-        @media (max-width:1023px) {
-            .shell-update { display:none; }
-            .resource-cell { padding:22px 18px; }
-            .metric-number { font-size:36px; }
-            .quick-device-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+
+        /* ── Core Cards & Surfaces ─────────────────────────────────────────── */
+        body .glass-card,
+        body .plug-card,
+        body .plug-card-modern,
+        body .split-card {
+            background: var(--surface) !important;
+            border: 1px solid var(--stroke) !important;
+            border-radius: 18px !important;
+            box-shadow: var(--shadow) !important;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
         }
-        @media (max-width:767px) {
-            .app-topbar { height:126px; padding:14px 18px; flex-wrap:wrap; gap:10px; }
-            .app-topbar > .workspace-nav { order:3; width:100%; }
-            body .workspace-nav.q-btn-group .q-btn { flex:1; padding:0 8px; min-height:32px; }
-            .q-page-container { padding-top:126px!important; }
-            .dashboard-main { padding:24px 16px; gap:24px; }
-            .page-title { font-size:29px; }
-            .resource-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-            .resource-cell { min-height:218px; padding:20px 16px; border-bottom:1px solid var(--stroke); }
-            .resource-cell:nth-child(2) { border-right:0; }
-            .resource-cell:nth-child(n+3) { border-bottom:0; }
-            .resource-cell:nth-child(3) { border-right:1px solid var(--stroke); }
-            .metric-number { font-size:35px; }
-            .metric-caption, .metric-footnote { font-size:10px; }
-            .sensor-card { min-height:158px; }
-            body .fleet-overview { padding:16px!important; }
-            .quick-device-grid { gap:10px; }
-            .iot-plug-tile { padding:12px!important; }
+
+        body .glass-card:hover,
+        body .plug-card-modern:hover {
+            border-color: var(--hover-stroke) !important;
+        }
+
+        .plug-card, .plug-card-modern, .split-card { overflow: hidden; }
+
+        .stitch-aurora-bar {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: var(--brand);
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        .stitch-aurora-ring {
+            width: 38px; height: 38px;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 1px solid var(--stroke);
+            display: grid; place-items: center;
+            flex-shrink: 0;
+        }
+        .stitch-aurora-ring-inner {
+            width: 100%; height: 100%;
+            border-radius: 11px;
+            background: transparent;
+            color: var(--brand);
+            display: grid; place-items: center;
+        }
+
+        /* ── Floating Stitch Loop Topbar ───────────────────────────────────── */
+        .q-layout__section--marginal.app-topbar {
+            background: color-mix(in srgb, var(--canvas) 84%, transparent);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            color: var(--ink);
+        }
+        .app-topbar {
+            height: 76px;
+            padding: 14px max(24px, calc((100vw - 1240px) / 2));
+            border-bottom: 1px solid var(--stroke);
+            box-shadow: none;
+        }
+
+        /* Stitch Loop signature dark capsule brand mark (two dots) */
+        .stitch-brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface);
+            border: 1px solid var(--stroke);
+            border-radius: 9999px;
+            padding: 6px 14px 6px 8px;
+            box-shadow: var(--shadow-pill);
+        }
+        .stitch-mark {
+            width: 34px; height: 22px;
+            border-radius: 9999px;
+            background: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .stitch-mark-dot {
+            width: 5px; height: 5px;
+            border-radius: 9999px;
+            background: var(--surface);
+        }
+        .brand-name {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            line-height: 1;
+            color: var(--ink);
+        }
+        .stitch-exp-tag {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            border: 1px solid var(--stroke);
+            border-radius: 5px;
+            padding: 2px 6px;
+            line-height: 1.2;
+        }
+
+        /* Centered Floating Pill Navigation */
+        body .workspace-nav.q-btn-group {
+            display: flex;
+            gap: 3px;
+            background: color-mix(in srgb, var(--surface) 88%, var(--inset)) !important;
+            padding: 4px;
+            border: 1px solid var(--stroke) !important;
+            border-radius: 9999px !important;
+            box-shadow: var(--shadow-pill) !important;
+        }
+        body .workspace-nav.q-btn-group .q-btn {
+            min-height: 34px;
+            padding: 0 18px;
+            border-radius: 9999px !important;
+            font-size: 12.5px;
+            font-weight: 500 !important;
+            letter-spacing: -0.01em;
+            color: var(--muted) !important;
+            transition: all 0.16s ease;
+        }
+        body .workspace-nav.q-btn-group .q-btn:hover {
+            color: var(--ink) !important;
+        }
+        body .workspace-nav.q-btn-group .q-btn.bg-primary {
+            background: var(--ink) !important;
+            --q-primary: var(--ink) !important;
+            color: var(--surface) !important;
+            box-shadow: 0 1px 4px rgba(7, 6, 12, 0.14) !important;
+        }
+        body .workspace-nav .q-btn.bg-primary .q-btn__content,
+        body .workspace-nav .q-btn.bg-primary .q-btn__content * {
+            color: var(--surface) !important;
+        }
+
+        /* Live status pill & theme button */
+        .stitch-live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--surface);
+            border: 1px solid var(--stroke);
+            border-radius: 9999px;
+            padding: 6px 12px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+        }
+        .stitch-live-dot {
+            width: 7px; height: 7px;
+            border-radius: 9999px;
+            background: var(--brand);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent);
+        }
+        .theme-button {
+            color: var(--muted) !important;
+            background: var(--surface) !important;
+            border: 1px solid var(--stroke) !important;
+            width: 36px; height: 36px;
+        }
+        .theme-button:hover {
+            color: var(--ink) !important;
+            border-color: var(--hover-stroke) !important;
+        }
+
+        /* ── Main Layout & Page Header ─────────────────────────────────────── */
+        .q-page-container { padding-top: 76px !important; }
+        .q-page { min-height: calc(100vh - 76px) !important; }
+        .q-page > .nicegui-content { padding: 0; }
+        .dashboard-main {
+            width: 100%;
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 28px 24px 52px;
+            gap: 24px;
+        }
+        .page-heading { padding-bottom: 2px; }
+        .page-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--brand);
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .page-title {
+            font-size: 30px;
+            font-weight: 500;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+            line-height: 1.15;
+        }
+        .page-description {
+            font-size: 13.5px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* ── Stitch Buttons & Pills ────────────────────────────────────────── */
+        .stitch-glow-btn {
+            background: var(--brand-soft) !important;
+            color: var(--brand-ink) !important;
+            border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent) !important;
+            border-radius: 9999px !important;
+            font-weight: 500 !important;
+            font-size: 12.5px !important;
+            padding: 6px 16px !important;
+            box-shadow: none !important;
+        }
+        .stitch-glow-btn:hover {
+            border-color: var(--brand) !important;
+        }
+        .stitch-dark-btn {
+            background: var(--ink) !important;
+            color: var(--surface) !important;
+            border-radius: 9999px !important;
+            font-weight: 500 !important;
+            font-size: 12.5px !important;
+            padding: 6px 16px !important;
+        }
+        .stitch-ghost-btn {
+            background: var(--inset) !important;
+            color: var(--ink) !important;
+            border: 1px solid var(--stroke) !important;
+            border-radius: 9999px !important;
+            font-weight: 500 !important;
+            font-size: 12px !important;
+            padding: 5px 14px !important;
+        }
+        .stitch-ghost-btn:hover {
+            border-color: var(--hover-stroke) !important;
+            background: var(--surface) !important;
+        }
+
+        /* ── Resource Bento Grid (Server Overview) ─────────────────────────── */
+        .resource-grid {
+            grid-template-columns: 1.12fr 1fr 1fr 1fr;
+            padding: 0 !important;
+            gap: 0 !important;
+            overflow: hidden;
+        }
+        .resource-cell {
+            padding: 24px 26px;
+            gap: 10px;
+            min-height: 238px;
+            border-right: 1px solid var(--stroke);
+        }
+        .resource-cell:last-child { border-right: 0; }
+        .resource-cpu {
+            --resource-accent: var(--brand);
+            align-items: center;
+            background: var(--aurora-bg);
+        }
+        .resource-memory { --resource-accent: var(--magenta); }
+        .resource-nvme { --resource-accent: var(--cyan); }
+        .resource-hdd { --resource-accent: var(--positive); }
+        .resource-cell { --q-primary: var(--resource-accent) !important; }
+        .resource-cell .metric-icon { color: var(--resource-accent); }
+
+        .metric-heading {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .metric-reading { margin-top: 12px; margin-bottom: 2px; }
+        .metric-number {
+            font-size: 40px;
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+            color: var(--ink);
+        }
+        .metric-caption, .metric-footnote {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.45;
+            font-variant-numeric: tabular-nums;
+        }
+        .metric-footnote { padding-top: 8px; margin-top: auto; }
+
+        .cpu-dial { position: relative; margin: 8px auto 4px; width: 112px; height: 112px; }
+        .dial-value {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; font-weight: 600; letter-spacing: -0.03em;
+            font-variant-numeric: tabular-nums;
+            color: var(--brand);
+        }
+        .metric-bar { height: 6px; border-radius: 9999px; margin-top: 6px; }
+        .resource-cell .q-linear-progress__model { opacity: 1; border-radius: 9999px; }
+        .resource-cell .q-linear-progress__track { opacity: 0.12; border-radius: 9999px; }
+
+        /* ── Environment Sensors ───────────────────────────────────────────── */
+        .sensor-card { padding: 20px 22px !important; min-height: 164px; gap: 12px; }
+        .stitch-status-pill {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 9999px;
+            background: var(--positive-soft);
+            color: var(--positive);
+            border: 1px solid color-mix(in srgb, var(--positive) 22%, transparent);
+        }
+        .stitch-protected-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: var(--font-mono);
+            font-size: 9.5px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            background: var(--negative-soft);
+            color: var(--negative);
+            border: 1px solid color-mix(in srgb, var(--negative) 24%, transparent);
+            line-height: 1.3;
+        }
+        .room-readings { margin-top: 4px; }
+        .room-temperature {
+            font-size: 40px;
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
+        }
+        .room-caption {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: var(--subtle);
+        }
+        .room-secondary { color: var(--muted); padding-bottom: 2px; }
+        .room-detail {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ── Connected Devices Quick-Tiles ─────────────────────────────────── */
+        .quick-device-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        body .fleet-overview { padding: 22px !important; }
+        .iot-plug-tile {
+            background: var(--inset) !important;
+            border: 1px solid var(--stroke) !important;
+            border-radius: 14px !important;
+            padding: 14px 16px !important;
+            gap: 12px;
+            box-shadow: none !important;
+            transition: border-color 0.16s ease, background 0.16s ease;
+        }
+        .iot-plug-tile:hover {
+            border-color: var(--hover-stroke) !important;
+            background: var(--surface) !important;
+        }
+        .iot-plug-tile.tile-on {
+            border-color: color-mix(in srgb, var(--brand) 24%, var(--stroke)) !important;
+        }
+
+        /* ── Stitch Terminal / AI Reflection Card ──────────────────────────── */
+        .analysis-panel {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 24px !important;
+        }
+        .stitch-cursor {
+            display: inline-block;
+            width: 7px; height: 13px;
+            background: var(--brand);
+            border-radius: 2px;
+            vertical-align: middle;
+            margin-left: 6px;
+        }
+
+        /* ── Energy Page ───────────────────────────────────────────────────── */
+        .energy-summary { min-height: 162px; padding: 22px 24px !important; }
+        .energy-number {
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.03em;
+            font-size: 38px;
+            font-weight: 500;
+            line-height: 1.1;
+        }
+        .split-card { display: flex; }
+        .split-left {
+            background: var(--aurora-bg);
+            color: var(--ink);
+            border-right: 1px solid var(--stroke);
+            flex: 0 0 230px;
+            padding: 26px;
+        }
+        .split-right { background: var(--surface); padding: 24px 26px; flex: 1; }
+
+        /* ── Plugs Fleet & Cards ───────────────────────────────────────────── */
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
+        }
+        .stat-label, .plug-section-title {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--muted);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        .plug-card-modern { padding: 18px 20px !important; }
+        .plug-card-modern.plug-active {
+            border-color: color-mix(in srgb, var(--brand) 30%, var(--stroke)) !important;
+        }
+        .plug-switch-btn, .filter-chip-btn {
+            font-family: var(--font-mono) !important;
+            border-radius: 9999px !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
+            letter-spacing: 0.02em !important;
+        }
+        .plug-switch-btn { padding: 5px 14px !important; font-size: 11px !important; min-height: 30px !important; }
+        body .q-btn.plug-switch-on {
+            background: var(--brand-soft) !important;
+            color: var(--brand-ink) !important;
+            border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent) !important;
+        }
+        body .q-btn.plug-switch-off {
+            background: var(--inset) !important;
+            color: var(--muted) !important;
+            border: 1px solid var(--stroke) !important;
+        }
+        .filter-chip-btn { padding: 4px 13px !important; font-size: 11.5px !important; }
+
+        .pulse-dot-online, .pulse-dot-offline {
+            display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+        }
+        .pulse-dot-online {
+            background: var(--positive);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--positive) 20%, transparent);
+        }
+        .pulse-dot-offline { background: var(--negative); }
+
+        /* ── Segmented Toggles, Inputs, Menus, Tables ──────────────────────── */
+        .q-btn-group {
+            background: var(--inset) !important;
+            padding: 3px;
+            border: 1px solid var(--stroke) !important;
+            border-radius: 9999px !important;
+            box-shadow: none !important;
+        }
+        body .q-btn-group .q-btn {
+            color: var(--muted) !important;
+            border-radius: 9999px !important;
+            font-weight: 500 !important;
+            font-size: 12px;
+            letter-spacing: 0;
+        }
+        body .q-btn-group .q-btn.bg-primary {
+            background: var(--surface) !important;
+            color: var(--ink) !important;
+            box-shadow: 0 1px 3px rgba(7, 6, 12, 0.08) !important;
+        }
+        .q-btn { font-variant-numeric: tabular-nums; }
+        .q-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+        .q-field--outlined .q-field__control {
+            border-radius: 12px !important;
+            background: var(--inset);
+        }
+        .q-field--outlined .q-field__control:before {
+            border-color: var(--stroke) !important;
+            background: transparent !important;
+        }
+        .q-field:hover .q-field__control:before { border-color: var(--hover-stroke) !important; }
+
+        .glass-menu {
+            background: var(--surface) !important;
+            color: var(--ink) !important;
+            border: 1px solid var(--stroke) !important;
+            border-radius: 14px !important;
+            box-shadow: var(--shadow-pill) !important;
+            padding: 4px;
+        }
+        .glass-menu .q-item { border-radius: 9px; margin: 2px; }
+        .glass-menu .q-item:hover, .glass-menu .q-item--active {
+            background: var(--brand-soft) !important;
+            color: var(--brand-ink) !important;
+        }
+
+        .ports-table {
+            background: var(--surface) !important;
+            color: var(--ink);
+            box-shadow: none;
+            border: 1px solid var(--stroke);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .ports-table th {
+            font-family: var(--font-mono);
+            color: var(--muted);
+            font-size: 10.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: var(--sidebar);
+            border-color: var(--stroke) !important;
+        }
+        .ports-table td { font-size: 12.5px; border-color: var(--stroke) !important; }
+        .ports-table td:nth-child(1), .ports-table td:nth-child(5) { font-family: var(--font-mono); }
+        .ports-table td:last-child { white-space: normal; min-width: 220px; max-width: 420px; }
+        .ports-table .q-table__bottom { color: var(--muted); border-color: var(--stroke); }
+
+        .glass-card .q-separator { background: var(--stroke) !important; }
+
+        /* Semantic utility harmonization across light & dark */
+        [class~="text-slate-400"], [class~="text-slate-500"], [class~="text-slate-600"] { color: var(--muted) !important; }
+        [class~="text-slate-700"], [class~="text-slate-800"], [class~="text-slate-900"] { color: var(--ink) !important; }
+        [class~="text-blue-500"], [class~="text-blue-600"] { color: var(--brand) !important; }
+        [class~="text-emerald-500"], [class~="text-teal-600"] { color: var(--positive) !important; }
+        [class~="text-amber-500"], [class~="text-orange-500"] { color: var(--warning) !important; }
+        [class~="text-rose-500"] { color: var(--negative) !important; }
+        [class~="text-purple-700"] { color: var(--magenta) !important; }
+
+        .animate-pulse { animation: none !important; }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+        /* ── Responsive Breakpoints ────────────────────────────────────────── */
+        @media (max-width: 1023px) {
+            .stitch-live-pill { display: none; }
+            .resource-cell { padding: 20px 18px; }
+            .metric-number { font-size: 34px; }
+            .quick-device-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 767px) {
+            .app-topbar { height: 118px; padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+            .app-topbar > .workspace-nav { order: 3; width: 100%; }
+            body .workspace-nav.q-btn-group .q-btn { flex: 1; padding: 0 8px; min-height: 30px; font-size: 11.5px; }
+            .q-page-container { padding-top: 118px !important; }
+            .dashboard-main { padding: 20px 14px 40px; gap: 20px; }
+            .page-title { font-size: 24px; }
+            .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .resource-cell { min-height: 204px; padding: 18px 14px; border-bottom: 1px solid var(--stroke); }
+            .resource-cell:nth-child(2) { border-right: 0; }
+            .resource-cell:nth-child(n+3) { border-bottom: 0; }
+            .resource-cell:nth-child(3) { border-right: 1px solid var(--stroke); }
+            .metric-number { font-size: 32px; }
+            .quick-device-grid { gap: 10px; }
+            .split-card { flex-direction: column; }
+            .split-left { flex: none; border-right: 0; border-bottom: 1px solid var(--stroke); }
         }
         </style>
     ''')
@@ -615,25 +1040,24 @@ def render_server_content(on_nav_to_plugs=None):
                             ui.label('System memory').classes('metric-footnote')
 
         # ── IoT Environment & Smart Plug Fleet ──────────────────────────────
-        with ui.row().classes('items-center justify-between mt-2 mb-1 w-full flex-wrap gap-2'):
-            with ui.row().classes('items-center gap-2'):
-                ui.icon('sensors', color='secondary').classes('text-xl')
-                ui.label('Environment').classes('text-lg font-bold text-slate-800 dark:text-gray-200')
+        with ui.row().classes('items-center justify-between mt-2 mb-0 w-full flex-wrap gap-2'):
+            with ui.row().classes('items-center gap-2.5'):
+                ui.label('ENVIRONMENT & SENSORS').classes('stitch-mono text-[11px] font-semibold tracking-wider').style('color:var(--muted)')
             if on_nav_to_plugs:
-                ui.button('Manage Plugs Fleet →', on_click=on_nav_to_plugs, icon='electrical_services').props('flat rounded dense').classes('text-xs font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 px-3 py-1')
+                ui.button('Manage Plugs Fleet →', on_click=on_nav_to_plugs, icon='electrical_services').props('flat no-caps dense').classes('stitch-ghost-btn')
 
         # 1. Environmental Sensor Cards (ESP32 Multi-room)
         iot_container = ui.row().classes('sensor-grid w-full gap-4 grid grid-cols-1 md:grid-cols-3 items-stretch')
 
         # 2. Smart Plug Fleet Quick-Control Hub
-        with ui.card().classes('glass-card fleet-overview w-full p-4 sm:p-5 relative overflow-hidden'):
-            with ui.row().classes('w-full items-center justify-between mb-3 flex-wrap gap-2'):
+        with ui.card().classes('glass-card fleet-overview w-full p-5 relative overflow-hidden'):
+            with ui.row().classes('w-full items-center justify-between mb-4 flex-wrap gap-2'):
+                with ui.row().classes('items-center gap-2.5'):
+                    ui.icon('power', size='18px').style('color:var(--brand)')
+                    ui.label('Connected devices').classes('text-sm font-medium').style('color:var(--ink)')
                 with ui.row().classes('items-center gap-2'):
-                    ui.icon('power', color='positive').classes('text-lg')
-                    ui.label('Connected devices').classes('text-sm font-semibold text-slate-700 dark:text-slate-300')
-                with ui.row().classes('items-center gap-3 text-xs font-semibold'):
-                    server_fleet_watts_label = ui.label('0.0 W total').classes('text-amber-500 font-bold')
-                    server_fleet_active_label = ui.label('0/8 powered on').classes('text-emerald-500 font-bold')
+                    server_fleet_watts_label = ui.label('0.0 W total').classes('stitch-mono text-[11px] font-semibold px-2.5 py-1 rounded-full').style('background:var(--brand-soft);color:var(--brand-ink)')
+                    server_fleet_active_label = ui.label('0/8 online').classes('stitch-mono text-[11px] font-semibold px-2.5 py-1 rounded-full').style('background:var(--positive-soft);color:var(--positive)')
 
             iot_plugs_grid = ui.grid().classes('quick-device-grid w-full')
 
@@ -643,27 +1067,22 @@ def render_server_content(on_nav_to_plugs=None):
                 if iot_devices:
                     for device_id, data in iot_devices.items():
                         with ui.card().classes(
-                            'glass-card sensor-card p-4 '
-                            'transition-transform h-full flex flex-col justify-between'):
-                            with ui.row().classes('items-center justify-between w-full mb-2'):
-                                with ui.row().classes('items-center gap-2'):
-                                    ui.icon('wifi', size='xs').classes('text-slate-400 dark:text-slate-300')
-                                    with ui.column().classes('gap-0'):
-                                        ui.label(data.get('name', device_id.replace('esp32-', '').title())).classes(
-                                            'text-sm font-bold text-slate-700 dark:text-slate-200')
-                                        ui.label(data.get('zone', 'Homelab')).classes(
-                                            'text-[10px] text-slate-400')
-                                ui.badge(data.get('status', 'Optimal'), color='positive').props('dense rounded').classes('text-[9px] font-semibold')
+                            'glass-card sensor-card h-full flex flex-col justify-between'):
+                            with ui.row().classes('items-center justify-between w-full mb-1'):
+                                with ui.column().classes('gap-0.5'):
+                                    ui.label(data.get('zone', 'Homelab').upper()).classes('stitch-mono text-[10px] font-semibold tracking-wider').style('color:var(--subtle)')
+                                    ui.label(data.get('name', device_id.replace('esp32-', '').title())).classes('text-sm font-medium').style('color:var(--ink)')
+                                ui.label(data.get('status', 'Optimal')).classes('stitch-status-pill')
                             with ui.row().classes('room-readings w-full justify-between items-end'):
                                 with ui.column().classes('gap-1'):
                                     ui.label(f"{data.get('temperature', 0):.1f}°").classes('room-temperature')
                                     ui.label('TEMPERATURE · °C').classes('room-caption')
-                                with ui.column().classes('room-secondary gap-2'):
-                                    with ui.row().classes('items-center gap-2'):
-                                        ui.icon('water_drop', size='15px')
+                                with ui.column().classes('room-secondary gap-1.5 items-end'):
+                                    with ui.row().classes('items-center gap-1.5'):
+                                        ui.icon('water_drop', size='14px').style('color:var(--brand)')
                                         ui.label(f"{data.get('humidity', 0):.1f}%").classes('room-detail')
-                                    with ui.row().classes('items-center gap-2'):
-                                        ui.icon('wifi', size='15px')
+                                    with ui.row().classes('items-center gap-1.5'):
+                                        ui.icon('wifi', size='14px').style('color:var(--subtle)')
                                         ui.label(f"{data.get('rssi', -60)} dBm").classes('room-detail')
 
             # Populate smart plug quick-tiles
@@ -681,26 +1100,22 @@ def render_server_content(on_nav_to_plugs=None):
                         total_w += watts
 
                     is_crit = cfg.get("is_critical", False)
-                    tile_cls = f"iot-plug-tile {'tile-on' if is_on else ''} {'tile-critical' if is_crit else ''} min-h-[105px] flex flex-col justify-between p-4"
+                    tile_cls = f"iot-plug-tile {'tile-on' if is_on else ''} {'tile-critical' if is_crit else ''} min-h-[108px] flex flex-col justify-between"
                     with ui.card().classes(tile_cls):
                         with ui.row().classes('items-start justify-between w-full'):
                             with ui.column().classes('gap-1'):
-                                ui.icon(cfg.get('icon', 'power'), size='20px').classes(
-                                    'text-emerald-500' if is_on else 'text-slate-400'
+                                ui.icon(cfg.get('icon', 'power'), size='18px').style(
+                                    f"color:{'var(--brand)' if is_on else 'var(--subtle)'}"
                                 )
-                                with ui.column().classes('gap-0 mt-1'):
-                                    ui.label(cfg["name"]).classes(
-                                        'text-sm font-semibold text-slate-800 dark:text-slate-200 leading-tight'
-                                    )
-                                    ui.label(cfg.get("zone", "Lab")).classes(
-                                        'text-[10px] text-slate-400'
-                                    )
+                                with ui.column().classes('gap-0 mt-0.5'):
+                                    ui.label(cfg["name"]).classes('text-[13px] font-medium leading-tight').style('color:var(--ink)')
+                                    ui.label(cfg.get("zone", "Lab").upper()).classes('stitch-mono text-[9.5px] tracking-wider').style('color:var(--subtle)')
                             if is_crit:
-                                ui.icon('lock', size='14px').classes('text-rose-500').tooltip('Protected Infrastructure')
+                                ui.icon('lock', size='13px').style('color:var(--negative)').tooltip('Protected Infrastructure')
 
-                        with ui.row().classes('items-end justify-between w-full mt-auto'):
-                            ui.label(f"{watts:.1f} W" if is_on else "OFF").classes(
-                                f"text-xs font-bold uppercase tracking-wider {'text-teal-600 dark:text-teal-300' if is_on else 'text-slate-400'}"
+                        with ui.row().classes('items-end justify-between w-full mt-auto pt-2'):
+                            ui.label(f"{watts:.1f} W" if is_on else "OFF").classes('stitch-mono text-xs font-semibold').style(
+                                f"color:{'var(--ink)' if is_on else 'var(--subtle)'}"
                             )
 
                             def make_toggle_handler(dk=dev_key, crit=is_crit):
@@ -721,24 +1136,25 @@ def render_server_content(on_nav_to_plugs=None):
                             ui.button(
                                 'ON' if is_on else 'OFF',
                                 on_click=make_toggle_handler(dev_key, is_crit)
-                            ).props('unelevated rounded').classes(
-                                f"text-[11px] font-bold px-3 py-1 transition-colors {'bg-emerald-500 text-white hover:bg-emerald-600' if is_on else 'bg-blue-500 text-white hover:bg-blue-600'}"
+                            ).props('unelevated no-caps dense').classes(
+                                f"plug-switch-btn {'plug-switch-on' if is_on else 'plug-switch-off'}"
                             )
 
             server_fleet_watts_label.set_text(f"{total_w:.1f} W total")
-            server_fleet_active_label.set_text(f"{active_cnt}/{len(MOCK_DEVICES)} powered on")
+            server_fleet_active_label.set_text(f"{active_cnt}/{len(MOCK_DEVICES)} online")
 
         ui.timer(3.0, update_iot_display)
 
-        with ui.card().classes(
-            'glass-card analysis-panel w-full p-4 '
-            'border-l-4 border-slate-300 dark:border-white'):
-            with ui.row().classes('items-start gap-4'):
-                with ui.column().classes('w-full'):
-                    ui.label('DeepMind analysis').classes(
-                        'text-slate-900 dark:text-white text-sm font-bold uppercase tracking-widest mb-1')
-                    ui.label().bind_text_from(globals(), 'ai_insights').classes(
-                        'text-slate-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed')
+        # 3. Stitch Loop Reflection / Agent Telemetry Card
+        with ui.card().classes('glass-card analysis-panel w-full'):
+            ui.element('div').classes('stitch-aurora-bar')
+            with ui.column().classes('w-full gap-2'):
+                with ui.row().classes('items-center gap-2'):
+                    ui.label('AGENT · REFLECT').classes('stitch-mono text-[11px] font-semibold tracking-wider').style('color:var(--brand)')
+                    ui.element('span').classes('stitch-cursor')
+                ui.label().bind_text_from(globals(), 'ai_insights').classes(
+                    'stitch-mono text-xs whitespace-pre-wrap leading-relaxed'
+                ).style('color:var(--ink)')
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  RENDER ENERGY CONTENT
@@ -749,50 +1165,53 @@ def render_energy_content():
     with ui.column().classes('w-full gap-4 sm:gap-6'):
 
 
-        with ui.grid().classes('w-full gap-4 sm:gap-6 grid-cols-1 md:grid-cols-3 items-stretch'):
+        with ui.grid().classes('w-full gap-4 grid-cols-1 md:grid-cols-3 items-stretch'):
 
             # 1. Live Power
-            with ui.card().classes('glass-card energy-summary p-5 flex flex-col items-start justify-center relative overflow-hidden'):
-                ui.label('LIVE POWER').classes('text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest absolute top-4 left-4')
-                ui.icon('bolt', size='sm', color='warning').classes('absolute top-4 right-4 opacity-30')
-                live_power_label = ui.label('0.0').classes('energy-number text-4xl font-semibold mt-6')
-                ui.label('Watts (W)').classes('text-xs text-slate-500 mt-2 uppercase tracking-widest font-semibold')
+            with ui.card().classes('glass-card energy-summary flex flex-col justify-between relative overflow-hidden'):
+                with ui.row().classes('w-full items-center justify-between'):
+                    ui.label('LIVE POWER').classes('stat-label')
+                    ui.icon('bolt', size='18px').style('color:var(--brand)')
+                live_power_label = ui.label('0.0').classes('energy-number my-2')
+                ui.label('WATTS · REAL-TIME LOAD').classes('stitch-mono text-[10.5px] font-medium').style('color:var(--subtle)')
 
             # 2. Today's Total Energy
-            with ui.card().classes('glass-card energy-summary p-5 flex flex-col items-start justify-center relative overflow-hidden'):
-                ui.label("TODAY'S ENERGY").classes('text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest absolute top-4 left-4')
-                ui.icon('eco', size='sm', color='positive').classes('absolute top-4 right-4 opacity-30')
-                total_kwh_label = ui.label('0.000').classes('energy-number text-4xl font-semibold mt-6')
-                ui.label('kWh').classes('text-xs text-slate-500 mt-2 uppercase tracking-widest font-semibold')
+            with ui.card().classes('glass-card energy-summary flex flex-col justify-between relative overflow-hidden'):
+                with ui.row().classes('w-full items-center justify-between'):
+                    ui.label("TODAY'S ENERGY").classes('stat-label')
+                    ui.icon('eco', size='18px').style('color:var(--positive)')
+                total_kwh_label = ui.label('0.000').classes('energy-number my-2')
+                ui.label('KWH · ACCUMULATED TODAY').classes('stitch-mono text-[10.5px] font-medium').style('color:var(--subtle)')
 
             # 3. Total Cost
-            with ui.card().classes('glass-card energy-summary p-5 flex flex-col items-start justify-center relative overflow-hidden'):
-                ui.label("TOTAL COST").classes('text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest absolute top-4 left-4')
-                ui.icon('payments', size='sm', color='primary').classes('absolute top-4 right-4 opacity-30')
-                cost_label = ui.label('0.00').classes('energy-number text-4xl font-semibold mt-6')
-                ui.label('RM · Domestic General estimate').classes('text-xs text-slate-500 mt-2 uppercase tracking-widest font-semibold')
+            with ui.card().classes('glass-card energy-summary flex flex-col justify-between relative overflow-hidden'):
+                with ui.row().classes('w-full items-center justify-between'):
+                    ui.label("ESTIMATED COST").classes('stat-label')
+                    ui.icon('payments', size='18px').style('color:var(--magenta)')
+                cost_label = ui.label('0.00').classes('energy-number my-2')
+                ui.label('RM · TNB DOMESTIC GENERAL').classes('stitch-mono text-[10.5px] font-medium').style('color:var(--subtle)')
 
-        with ui.row().classes('w-full gap-4 sm:gap-6 items-stretch flex-col lg:flex-row'):
+        with ui.row().classes('w-full gap-4 items-stretch flex-col lg:flex-row'):
 
             with ui.column().classes('flex flex-col gap-4 flex-1 justify-center w-full'):
-                with ui.card().classes('glass-card p-4 w-full flex flex-row items-center justify-between'):
-                    with ui.column():
+                with ui.card().classes('glass-card p-5 w-full flex flex-row items-center justify-between'):
+                    with ui.column().classes('gap-0.5'):
                         ui.label('PEAK USAGE').classes('stat-label')
-                        ui.label('Highest spike this session').classes('text-[10px] text-slate-500')
-                    with ui.row().classes('items-baseline gap-1'):
-                        peak_usage_label = ui.label('0.000').classes('stat-value text-warning')
-                        ui.label('kW').classes('text-xs text-slate-400 font-bold')
+                        ui.label('Highest spike this session').classes('text-xs').style('color:var(--subtle)')
+                    with ui.row().classes('items-baseline gap-1.5'):
+                        peak_usage_label = ui.label('0.000').classes('stat-value').style('color:var(--brand)')
+                        ui.label('kW').classes('stitch-mono text-xs font-medium').style('color:var(--muted)')
 
-                with ui.card().classes('glass-card p-4 w-full flex flex-row items-center justify-between'):
-                    with ui.column():
-                        ui.label('MONTH ACCUMULATE USAGE').classes('stat-label')
-                        ui.label('Total energy this month').classes('text-[10px] text-slate-500')
-                    with ui.row().classes('items-baseline gap-1'):
-                        month_usage_label = ui.label('0.000').classes('stat-value text-secondary')
-                        ui.label('kWh').classes('text-xs text-slate-400 font-bold')
+                with ui.card().classes('glass-card p-5 w-full flex flex-row items-center justify-between'):
+                    with ui.column().classes('gap-0.5'):
+                        ui.label('MONTH ACCUMULATED').classes('stat-label')
+                        ui.label('Total energy this billing cycle').classes('text-xs').style('color:var(--subtle)')
+                    with ui.row().classes('items-baseline gap-1.5'):
+                        month_usage_label = ui.label('0.000').classes('stat-value').style('color:var(--magenta)')
+                        ui.label('kWh').classes('stitch-mono text-xs font-medium').style('color:var(--muted)')
 
-            with ui.card().classes('glass-card p-4 sm:p-6 flex flex-col gap-4 w-full lg:w-[300px]'):
-                ui.label('Controls').classes('text-sm font-bold text-slate-400 uppercase')
+            with ui.card().classes('glass-card p-5 flex flex-col justify-between gap-3 w-full lg:w-[320px]'):
+                ui.label('SCOPE · DEVICE SELECTOR').classes('stat-label')
 
                 device_options = {'All Plugs (Total)': 'all'}
                 for k, dev in MOCK_DEVICES.items():
@@ -803,65 +1222,65 @@ def render_energy_content():
 
                 ui.select(
                     list(device_options.keys()), value='All Plugs (Total)',
-                    label='Device Selector', on_change=on_device_change
-                ).props('outlined rounded popup-content-class="glass-menu"').classes('w-full')
+                    label='Target Plug', on_change=on_device_change
+                ).props('outlined rounded dense popup-content-class="glass-menu"').classes('w-full')
 
         # ── Power history chart ──────────────────────────────────────────────
         chart_filter = {'value': 'Live'}
         with ui.element('div').classes('split-card w-full mb-6'):
             with ui.column().classes('split-left flex flex-col justify-between hidden md:flex'):
-                with ui.column():
-                    ui.label('Analytics').classes('text-xs font-bold uppercase tracking-widest opacity-80 mb-2')
-                    ui.label('Energy\nTrends').classes('text-3xl font-black mt-2 whitespace-pre-line leading-tight')
-                    ui.label('Monitor power consumption over time to optimize usage.').classes('text-sm opacity-90 mt-4')
-                ui.icon('monitoring', size='xl').classes('mt-8 opacity-40')
+                with ui.column().classes('gap-2'):
+                    ui.label('ANALYTICS · TELEMETRY').classes('stitch-mono text-[10.5px] font-semibold tracking-wider').style('color:var(--brand)')
+                    ui.label('Energy\nTrends').classes('text-2xl font-medium whitespace-pre-line leading-tight').style('letter-spacing:-0.025em;color:var(--ink)')
+                    ui.label('Monitor power consumption over time to optimize homelab efficiency.').classes('text-xs leading-relaxed mt-1').style('color:var(--muted)')
+                ui.icon('monitoring', size='32px').style('color:var(--brand);opacity:0.55')
             with ui.column().classes('split-right min-w-0 w-full'):
-                with ui.row().classes('w-full items-center justify-between mb-4'):
-                    with ui.column().classes('gap-0'):
-                        chart_title = ui.label('Power Usage — Live').classes('text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest')
-                        chart_cost = ui.label('').classes('text-[10px] font-bold text-emerald-500 hidden')
+                with ui.row().classes('w-full items-center justify-between mb-4 flex-wrap gap-2'):
+                    with ui.column().classes('gap-0.5'):
+                        chart_title = ui.label('POWER USAGE — LIVE').classes('stat-label')
+                        chart_cost = ui.label('').classes('stitch-mono text-[11px] font-semibold hidden').style('color:var(--positive)')
 
                     def on_filter_change(e):
                         chart_filter['value'] = e.value
-                        chart_title.set_text(f'Power Usage — {e.value}')
+                        chart_title.set_text(f'POWER USAGE — {e.value.upper()}')
                         if e.value == 'Live':
                             chart_cost.classes(add='hidden')
                         else:
                             chart_cost.classes(remove='hidden')
 
-                    ui.toggle(['Live', 'Day', 'Week', 'Month'], value='Live', on_change=on_filter_change).props('unelevated size=sm').classes('bg-slate-100 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400')
+                    ui.toggle(['Live', 'Day', 'Week', 'Month'], value='Live', on_change=on_filter_change).props('unelevated no-caps size=sm')
 
                 area_chart = ui.echart({
                     'tooltip': {
                         'trigger': 'axis',
-                        'backgroundColor': 'rgba(15, 23, 42, 0.6)',
-                        'borderColor': 'rgba(255, 255, 255, 0.2)',
-                        'textStyle': {'color': '#f8fafc', 'fontFamily': 'Inter'}
+                        'backgroundColor': 'rgba(7, 6, 12, 0.88)',
+                        'borderColor': 'rgba(255, 255, 255, 0.12)',
+                        'textStyle': {'color': '#f3f3f7', 'fontFamily': 'Google Sans Code, monospace', 'fontSize': 12}
                     },
-                    'legend':  {'data': ['Power (W)'], 'textStyle': {'color': '#94a3b8'}, 'top': 0, 'right': 0},
+                    'legend':  {'data': ['Power (W)'], 'textStyle': {'color': '#8a8a94', 'fontFamily': 'Google Sans Code, monospace', 'fontSize': 11}, 'top': 0, 'right': 0},
                     'grid':    {'left': '3%', 'right': '4%', 'bottom': '3%', 'containLabel': True},
                     'xAxis':   [{'type': 'category', 'boundaryGap': False, 'data': [],
-                                 'axisLabel': {'color': '#94a3b8', 'rotate': 45},
-                                 'splitLine': {'show': True, 'lineStyle': {'color': 'rgba(148,163,184,0.16)'}} }],
+                                 'axisLabel': {'color': '#8a8a94', 'fontFamily': 'Google Sans Code, monospace', 'fontSize': 10, 'rotate': 35},
+                                 'axisLine': {'lineStyle': {'color': 'rgba(138,138,148,0.22)'}},
+                                 'splitLine': {'show': False}}],
                     'yAxis':   [{'type': 'value', 'name': 'Watts',
-                                 'nameTextStyle': {'color': '#94a3b8'},
-                                 'axisLabel': {'color': '#94a3b8'},
-                                 'splitLine': {'show': True, 'lineStyle': {'color': 'rgba(148,163,184,0.16)'}} }],
-                    'series':  [{'name': 'Power (W)', 'type': 'line', 'smooth': False,
+                                 'nameTextStyle': {'color': '#8a8a94', 'fontFamily': 'Google Sans Code, monospace', 'fontSize': 10},
+                                 'axisLabel': {'color': '#8a8a94', 'fontFamily': 'Google Sans Code, monospace', 'fontSize': 10},
+                                 'splitLine': {'show': True, 'lineStyle': {'color': 'rgba(138,138,148,0.16)', 'type': 'dashed'}} }],
+                    'series':  [{'name': 'Power (W)', 'type': 'line', 'smooth': 0.3,
                                  'lineStyle': {
-                                      'color': '#8b5cf6',
-                                      'width': 3,
-                                      'shadowColor': 'rgba(139, 92, 246, 0.5)',
-                                      'shadowBlur': 8
+                                      'color': '#6256f9',
+                                      'width': 2.5,
                                  },
                                  'areaStyle': {'color': {
                                       'type': 'linear', 'x': 0, 'y': 0, 'x2': 0, 'y2': 1,
                                       'colorStops': [
-                                          {'offset': 0, 'color': 'rgba(139, 92, 246, 0.4)'},
-                                          {'offset': 1, 'color': 'rgba(139, 92, 246, 0.0)'},
+                                          {'offset': 0, 'color': 'rgba(98, 86, 249, 0.24)'},
+                                          {'offset': 0.7, 'color': 'rgba(14, 218, 247, 0.08)'},
+                                          {'offset': 1, 'color': 'rgba(98, 86, 249, 0.0)'},
                                       ],
                                  }},
-                                 'itemStyle': {'color': '#8b5cf6', 'borderColor': '#fff', 'borderWidth': 2},
+                                 'itemStyle': {'color': '#4f44e1', 'borderColor': '#ffffff', 'borderWidth': 2},
                                  'symbolSize': 6,
                                  'data': []}],
                 }).classes('w-full h-[300px]')
@@ -980,13 +1399,13 @@ def _plug_chart_options(dev_key: str) -> dict:
             "splitLine": {"lineStyle": {"color": "rgba(148,163,184,0.16)", "type": "dashed"}},
         },
         "series": [{
-            "data": values, "type": "line", "smooth": False, "symbol": "none",
-            "lineStyle": {"color": "#00a884", "width": 3, "shadowColor": "rgba(0,168,132,0.3)", "shadowBlur": 6},
+            "data": values, "type": "line", "smooth": 0.3, "symbol": "none",
+            "lineStyle": {"color": "#6256f9", "width": 2.5},
             "areaStyle": {"color": {
                 "type": "linear", "x": 0, "y": 0, "x2": 0, "y2": 1,
                 "colorStops": [
-                    {"offset": 0, "color": "rgba(0, 168, 132, 0.4)"},
-                    {"offset": 1, "color": "rgba(0, 168, 132, 0.02)"},
+                    {"offset": 0, "color": "rgba(98, 86, 249, 0.25)"},
+                    {"offset": 1, "color": "rgba(98, 86, 249, 0.01)"},
                 ],
             }},
         }],
@@ -1091,14 +1510,15 @@ def render_plugs_content():
             detail_dialog.open()
 
         # ── 1. Fleet KPI Summary Header ──────────────────────────────────────
-        with ui.card().classes('glass-card w-full p-4 sm:p-6 relative overflow-hidden'):
-            ui.html('<div class="absolute inset-0 bg-gradient-to-r from-emerald-500/10 via-blue-500/5 to-purple-500/10 pointer-events-none"></div>')
-            with ui.row().classes('w-full items-center justify-between flex-wrap gap-4 z-10 relative'):
+        with ui.card().classes('glass-card w-full p-5 sm:p-6 relative overflow-hidden'):
+            ui.element('div').classes('stitch-aurora-bar')
+            with ui.row().classes('w-full items-center justify-between flex-wrap gap-4'):
                 with ui.row().classes('items-center gap-3'):
-                    ui.icon('power', size='md', color='positive').classes('p-2 bg-green-500/10 rounded-2xl')
-                    with ui.column().classes('gap-0'):
-                        ui.label('Smart Plug Fleet').classes('text-2xl font-black tracking-tight text-slate-800 dark:text-white')
-                        ui.label(f'Monitoring {len(MOCK_DEVICES)} smart plugs across 4 homelab zones').classes('text-xs text-slate-500 dark:text-slate-400')
+                    with ui.element('div').classes('w-10 h-10 rounded-full flex items-center justify-center').style('background:var(--brand-soft);color:var(--brand)'):
+                        ui.icon('power', size='20px')
+                    with ui.column().classes('gap-0.5'):
+                        ui.label('Smart Plug Fleet').classes('text-xl font-medium tracking-tight').style('color:var(--ink)')
+                        ui.label(f'MONITORING {len(MOCK_DEVICES)} PLUGS · 4 HOMELAB ZONES').classes('stitch-mono text-[10.5px]').style('color:var(--muted)')
 
                 def handle_turn_all_on():
                     with plug_lock:
@@ -1119,46 +1539,46 @@ def render_plugs_content():
                     _refresh_plugs()
 
                 with ui.row().classes('items-center gap-2'):
-                    ui.button('Turn All On', icon='bolt', on_click=handle_turn_all_on).props('unelevated rounded outline').classes('text-xs font-bold text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10')
-                    ui.button('Turn Non-Critical Off', icon='power_off', on_click=handle_turn_non_critical_off).props('unelevated rounded outline').classes('text-xs font-bold text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-red-500/10')
+                    ui.button('Turn All On', icon='bolt', on_click=handle_turn_all_on).props('unelevated no-caps').classes('stitch-glow-btn')
+                    ui.button('Turn Non-Critical Off', icon='power_off', on_click=handle_turn_non_critical_off).props('unelevated no-caps').classes('stitch-ghost-btn')
 
-            ui.separator().classes('my-4 bg-slate-200/50 dark:bg-slate-800/50')
+            ui.separator().classes('my-4')
 
-            with ui.grid().classes('w-full grid-cols-2 lg:grid-cols-4 gap-4'):
+            with ui.grid().classes('w-full grid-cols-2 lg:grid-cols-4 gap-3'):
                 # 1. Total Fleet Power
-                with ui.column().classes('p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800/60'):
-                    ui.label('FLEET LIVE LOAD').classes('text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider')
-                    with ui.row().classes('items-baseline gap-1 mt-1'):
-                        fleet_watts_label = ui.label('0.0').classes('text-2xl sm:text-3xl font-black text-amber-500')
-                        ui.label('W').classes('text-xs font-bold text-slate-400')
-                    fleet_kw_label = ui.label('0.000 kW combined').classes('text-[10px] text-slate-400')
+                with ui.column().classes('p-3.5 rounded-xl gap-1').style('background:var(--inset);border:1px solid var(--stroke)'):
+                    ui.label('FLEET LIVE LOAD').classes('stat-label')
+                    with ui.row().classes('items-baseline gap-1 mt-0.5'):
+                        fleet_watts_label = ui.label('0.0').classes('text-2xl sm:text-3xl font-medium stitch-mono').style('color:var(--brand)')
+                        ui.label('W').classes('stitch-mono text-xs').style('color:var(--muted)')
+                    fleet_kw_label = ui.label('0.000 kW combined').classes('stitch-mono text-[10.5px]').style('color:var(--subtle)')
 
                 # 2. Active Devices
-                with ui.column().classes('p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800/60'):
-                    ui.label('ACTIVE DEVICES').classes('text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider')
-                    with ui.row().classes('items-baseline gap-1 mt-1'):
-                        fleet_active_label = ui.label('0 / 8').classes('text-2xl sm:text-3xl font-black text-emerald-500')
-                        ui.label('ONLINE').classes('text-[10px] font-bold text-slate-400')
+                with ui.column().classes('p-3.5 rounded-xl gap-1').style('background:var(--inset);border:1px solid var(--stroke)'):
+                    ui.label('ACTIVE DEVICES').classes('stat-label')
+                    with ui.row().classes('items-baseline gap-1.5 mt-0.5'):
+                        fleet_active_label = ui.label('0 / 8').classes('text-2xl sm:text-3xl font-medium stitch-mono').style('color:var(--positive)')
+                        ui.label('ONLINE').classes('stitch-mono text-[10px]').style('color:var(--muted)')
 
                 # 3. Today's Energy & Cost
-                with ui.column().classes('p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800/60'):
-                    ui.label('TODAY ACCUMULATED').classes('text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider')
-                    with ui.row().classes('items-baseline gap-2 mt-1'):
-                        fleet_today_kwh_label = ui.label('0.00 kWh').classes('text-xl sm:text-2xl font-black text-blue-500')
-                        fleet_today_cost_label = ui.label('RM 0.00').classes('text-xs font-bold text-slate-600 dark:text-slate-300')
-                    ui.label('Domestic General · monitored estimate').classes('text-[10px] text-slate-400')
+                with ui.column().classes('p-3.5 rounded-xl gap-1').style('background:var(--inset);border:1px solid var(--stroke)'):
+                    ui.label('TODAY ACCUMULATED').classes('stat-label')
+                    with ui.row().classes('items-baseline gap-2 mt-0.5'):
+                        fleet_today_kwh_label = ui.label('0.00 kWh').classes('text-xl sm:text-2xl font-medium stitch-mono').style('color:var(--ink)')
+                        fleet_today_cost_label = ui.label('RM 0.00').classes('stitch-mono text-xs font-semibold').style('color:var(--positive)')
+                    ui.label('Domestic General · TNB estimate').classes('stitch-mono text-[10px]').style('color:var(--subtle)')
 
                 # 4. Top Consumer
-                with ui.column().classes('p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800/60'):
-                    ui.label('TOP CONSUMER').classes('text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider')
-                    top_device_name_label = ui.label('—').classes('text-sm sm:text-base font-bold text-slate-800 dark:text-white truncate mt-1')
-                    top_device_watt_label = ui.label('— W draw').classes('text-[11px] font-bold text-orange-500')
+                with ui.column().classes('p-3.5 rounded-xl gap-1').style('background:var(--inset);border:1px solid var(--stroke)'):
+                    ui.label('TOP CONSUMER').classes('stat-label')
+                    top_device_name_label = ui.label('—').classes('text-sm sm:text-base font-medium truncate mt-0.5').style('color:var(--ink)')
+                    top_device_watt_label = ui.label('— W draw').classes('stitch-mono text-[11px] font-semibold').style('color:var(--magenta)')
 
         # ── 2. Filter & Search Toolbar ───────────────────────────────────────
-        with ui.card().classes('glass-card w-full p-3 sm:p-4'):
+        with ui.card().classes('glass-card w-full p-3.5 sm:p-4'):
             with ui.row().classes('w-full items-center justify-between flex-wrap gap-3'):
                 with ui.row().classes('items-center gap-1.5 flex-wrap'):
-                    ui.label('Zone:').classes('text-xs font-bold text-slate-400 uppercase mr-1')
+                    ui.label('ZONE').classes('stat-label mr-1')
                     zones = ['All', 'Server Rack', 'Office / Lab', 'Workshop', 'Living Room', 'Networking']
                     zone_btns = {}
                     for z in zones:
@@ -1173,7 +1593,7 @@ def render_plugs_content():
                                 _apply_filters()
                             return _click
                         btn = ui.button(z, on_click=make_zone_click(z)).props(
-                            f"{'color=primary unelevated' if z == 'All' else 'color=grey flat'} rounded size=sm"
+                            f"{'color=primary unelevated' if z == 'All' else 'color=grey flat'} no-caps size=sm"
                         ).classes('filter-chip-btn')
                         zone_btns[z] = btn
 
@@ -1182,7 +1602,7 @@ def render_plugs_content():
                         ['All', 'Active ON', 'Idle / OFF', 'Protected Critical'],
                         value='All',
                         on_change=lambda e: (active_status.update({'val': e.value}), _apply_filters())
-                    ).props('unelevated size=sm rounded').classes('bg-slate-100 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400')
+                    ).props('unelevated no-caps size=sm')
 
                     def on_search_change(e):
                         search_query['val'] = (e.value or '').strip().lower()
@@ -1205,28 +1625,28 @@ def render_plugs_content():
                     card_cls = f"plug-card-modern p-4 sm:p-5 flex flex-col justify-between h-full {'plug-active' if is_on else ''} {'plug-critical' if is_crit else ''}"
                     with ui.card().classes(card_cls) as card_el:
 
-                        # Header: Icon + Name + Zone + Critical Badge + Pulse Dot
-                        with ui.row().classes('items-center justify-between w-full mb-3'):
-                            with ui.row().classes('items-center gap-2.5 overflow-hidden'):
-                                with ui.element('div').classes('p-2 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center'):
-                                    icon_el = ui.icon(cfg.get('icon', 'power'), size='20px').classes('text-primary')
-                                with ui.column().classes('gap-0 overflow-hidden'):
-                                    ui.label(cfg["name"]).classes('text-sm font-bold text-slate-800 dark:text-white truncate')
-                                    with ui.row().classes('items-center gap-1.5'):
-                                        ui.label(cfg.get('zone', 'Homelab')).classes('text-[10px] text-slate-400 font-medium')
-                                        ui.label(f"• {cfg['ip']}").classes('text-[10px] text-slate-400 font-mono')
+                        # Header: Icon + Name + Zone + Pulse Dot (single clean non-wrapping row)
+                        with ui.row().classes('items-start justify-between w-full mb-3 no-wrap gap-2'):
+                            with ui.row().classes('items-center gap-2.5 min-w-0 flex-1 no-wrap'):
+                                with ui.element('div').classes('w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0').style('background:var(--inset);border:1px solid var(--stroke)'):
+                                    icon_el = ui.icon(cfg.get('icon', 'power'), size='18px').style('color:var(--brand)')
+                                with ui.column().classes('gap-0.5 min-w-0 flex-1'):
+                                    ui.label(cfg["name"]).classes('text-sm font-medium truncate w-full').style('color:var(--ink)')
+                                    with ui.row().classes('items-center gap-1.5 flex-wrap'):
+                                        ui.label(f"{cfg.get('zone', 'Homelab')} · {cfg['ip']}").classes('stitch-mono text-[10px] truncate').style('color:var(--subtle)')
+                                    if is_crit:
+                                        with ui.element('div').classes('stitch-protected-pill mt-1'):
+                                            ui.icon('lock', size='11px')
+                                            ui.label('Protected')
 
-                            with ui.row().classes('items-center gap-2 flex-shrink-0'):
-                                if is_crit:
-                                    ui.badge('🔒 Protected', color='negative').props('dense rounded').classes('text-[9px] font-bold')
-                                dot_el = ui.element('span').classes('pulse-dot-online' if ok else 'pulse-dot-offline')
+                            dot_el = ui.element('span').classes(f"mt-1.5 flex-shrink-0 {'pulse-dot-online' if ok else 'pulse-dot-offline'}")
 
-                        # Center: Big Wattage + Load Bar + Switch
+                        # Center: Big Wattage + Switch
                         with ui.row().classes('items-center justify-between w-full my-2'):
                             with ui.column().classes('gap-0'):
                                 with ui.row().classes('items-baseline gap-1'):
-                                    watts_val_label = ui.label('0.0').classes('text-2xl font-black text-slate-800 dark:text-white font-mono')
-                                    ui.label('W').classes('text-xs font-bold text-slate-400')
+                                    watts_val_label = ui.label('0.0').classes('text-2xl font-medium stitch-mono').style('color:var(--ink)')
+                                    ui.label('W').classes('stitch-mono text-xs font-medium').style('color:var(--subtle)')
 
                             # Power Switch Button
                             def make_toggle(dk=dev_key, crit=is_crit):
@@ -1255,29 +1675,29 @@ def render_plugs_content():
                             switch_btn = ui.button(
                                 "● ON" if is_on else "○ OFF",
                                 on_click=make_toggle(dev_key, is_crit)
-                            ).classes(f"plug-switch-btn {'plug-switch-on' if is_on else 'plug-switch-off'}")
+                            ).props('unelevated no-caps dense').classes(f"plug-switch-btn {'plug-switch-on' if is_on else 'plug-switch-off'}")
 
                         ui.separator().classes('my-2 bg-slate-200/40 dark:bg-slate-800/40')
 
                         # Metrics Strip: Volts, Amps, Today kWh, Today RM
-                        with ui.grid().classes('w-full grid-cols-4 gap-1 text-center my-1'):
+                        with ui.grid().classes('w-full grid-cols-4 gap-1 text-center my-1 p-2 rounded-xl').style('background:var(--inset);border:1px solid var(--stroke)'):
                             with ui.column().classes('gap-0 items-center'):
-                                volts_label = ui.label('—').classes('text-xs font-mono font-bold text-slate-700 dark:text-slate-200')
-                                ui.label('VOLTS').classes('text-[8px] text-slate-400 font-bold uppercase')
+                                volts_label = ui.label('—').classes('stitch-mono text-xs font-semibold').style('color:var(--ink)')
+                                ui.label('VOLTS').classes('stitch-mono text-[8.5px] font-medium uppercase').style('color:var(--subtle)')
                             with ui.column().classes('gap-0 items-center'):
-                                amps_label = ui.label('—').classes('text-xs font-mono font-bold text-slate-700 dark:text-slate-200')
-                                ui.label('CURRENT').classes('text-[8px] text-slate-400 font-bold uppercase')
+                                amps_label = ui.label('—').classes('stitch-mono text-xs font-semibold').style('color:var(--ink)')
+                                ui.label('CURRENT').classes('stitch-mono text-[8.5px] font-medium uppercase').style('color:var(--subtle)')
                             with ui.column().classes('gap-0 items-center'):
-                                today_kwh_label = ui.label('—').classes('text-xs font-mono font-bold text-emerald-500')
-                                ui.label('TODAY').classes('text-[8px] text-slate-400 font-bold uppercase')
+                                today_kwh_label = ui.label('—').classes('stitch-mono text-xs font-semibold').style('color:var(--positive)')
+                                ui.label('TODAY').classes('stitch-mono text-[8.5px] font-medium uppercase').style('color:var(--subtle)')
                             with ui.column().classes('gap-0 items-center'):
-                                today_rm_label = ui.label('—').classes('text-xs font-mono font-bold text-blue-500')
-                                ui.label('EST. COST').classes('text-[8px] text-slate-400 font-bold uppercase')
+                                today_rm_label = ui.label('—').classes('stitch-mono text-xs font-semibold').style('color:var(--brand)')
+                                ui.label('EST. COST').classes('stitch-mono text-[8.5px] font-medium uppercase').style('color:var(--subtle)')
 
                         # Card Footer: Inspect & Controls Button
-                        with ui.row().classes('w-full items-center justify-between pt-2 mt-auto border-t border-slate-100 dark:border-slate-800/60'):
-                            ui.label(cfg.get('id', 'mock')).classes('text-[9px] font-mono text-slate-400')
-                            ui.button('Inspect & Controls ↗', on_click=lambda dk=dev_key: open_detail_modal(dk)).props('flat rounded dense').classes('text-[11px] font-bold text-primary hover:bg-primary/10 px-2 py-0.5')
+                        with ui.row().classes('w-full items-center justify-between pt-2.5 mt-auto').style('border-top:1px solid var(--stroke)'):
+                            ui.label(cfg.get('id', 'mock')).classes('stitch-mono text-[9.5px]').style('color:var(--subtle)')
+                            ui.button('Inspect & Controls ↗', on_click=lambda dk=dev_key: open_detail_modal(dk)).props('flat no-caps dense').classes('stitch-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full').style('color:var(--brand)')
 
                 cards_data[dev_key] = {
                     "wrapper": card_wrapper,
@@ -1365,13 +1785,13 @@ def render_plugs_content():
             # Update Card UI
             refs["watts_label"].set_text(f"{watts:.1f}")
             if watts > 100:
-                refs["watts_label"].classes(replace='text-2xl font-black text-rose-500 font-mono')
+                refs["watts_label"].classes(replace='text-2xl font-medium stitch-mono text-rose-500')
             elif watts > 30:
-                refs["watts_label"].classes(replace='text-2xl font-black text-amber-500 font-mono')
+                refs["watts_label"].classes(replace='text-2xl font-medium stitch-mono text-amber-500')
             elif on:
-                refs["watts_label"].classes(replace='text-2xl font-black text-emerald-500 font-mono')
+                refs["watts_label"].classes(replace='text-2xl font-medium stitch-mono text-emerald-500')
             else:
-                refs["watts_label"].classes(replace='text-2xl font-black text-slate-400 font-mono')
+                refs["watts_label"].classes(replace='text-2xl font-medium stitch-mono text-slate-400')
 
             refs["volts_label"].set_text(f"{s['voltage']:.1f}V")
             refs["amps_label"].set_text(f"{s['current_ma']}mA")
@@ -1421,69 +1841,76 @@ def render_plugs_content():
 #  RENDER NETWORK CONTENT
 # ─────────────────────────────────────────────────────────────────────────────
 def render_network_content():
-    with ui.column().classes('w-full gap-4 sm:gap-6'):
-        with ui.row().classes('items-center gap-2 mb-2 w-full'):
-            ui.icon('router', color='primary').classes('text-2xl')
-            ui.label('Network Monitor').classes('text-lg font-semibold text-slate-800 dark:text-gray-200')
-            health_badge = ui.badge('GOOD', color='positive').classes('ml-auto font-bold px-3 py-1 text-sm rounded-full shadow-sm')
+    with ui.column().classes('w-full gap-4 sm:gap-5'):
+        with ui.row().classes('items-center justify-between w-full'):
+            with ui.row().classes('items-center gap-2'):
+                ui.label('LIVE ROUTES & LATENCY').classes('stat-label')
+            health_badge = ui.badge('GOOD', color='positive').classes('stitch-mono font-semibold px-3 py-1 text-[11px] rounded-full')
 
-        with ui.grid().classes('w-full gap-6 grid-cols-1 lg:grid-cols-3'):
+        with ui.grid().classes('w-full gap-5 grid-cols-1 lg:grid-cols-3'):
             # Left Column (Charts & Metrics)
             with ui.column().classes('col-span-1 lg:col-span-2 gap-4'):
                 # Latency Chart
-                with ui.card().classes('glass-card w-full p-4'):
-                    with ui.row().classes('w-full justify-between items-center mb-2'):
-                        ui.label('Live Latency (ms)').classes('font-semibold text-slate-700 dark:text-gray-300')
-                        ui.icon('timeline', color='gray-400')
+                with ui.card().classes('glass-card w-full p-5'):
+                    with ui.row().classes('w-full justify-between items-center mb-3'):
+                        ui.label('LIVE LATENCY · MS').classes('stat-label')
+                        ui.icon('timeline', size='18px').style('color:var(--brand)')
 
                     chart = ui.echart({
-                        'tooltip': {'trigger': 'axis'},
-                        'legend': {'data': list(network_state["targets"].keys()), 'textStyle': {'color': '#94a3b8'}, 'bottom': 0},
-                        'grid': {'left': '3%', 'right': '4%', 'bottom': '15%', 'top': '5%', 'containLabel': True},
+                        'tooltip': {
+                            'trigger': 'axis',
+                            'backgroundColor': 'rgba(7, 6, 12, 0.88)',
+                            'borderColor': 'rgba(255, 255, 255, 0.12)',
+                            'textStyle': {'color': '#f3f3f7', 'fontFamily': 'Google Sans Code, monospace', 'fontSize': 12}
+                        },
+                        'legend': {'data': list(network_state["targets"].keys()), 'textStyle': {'color': '#8a8a94', 'fontFamily': 'Google Sans Code, monospace', 'fontSize': 11}, 'bottom': 0},
+                        'grid': {'left': '3%', 'right': '4%', 'bottom': '15%', 'top': '6%', 'containLabel': True},
                         'xAxis': {'type': 'category', 'boundaryGap': False, 'show': False, 'data': list(range(60))},
-                        'yAxis': {'type': 'value', 'splitLine': {'lineStyle': {'color': '#334155'}}},
+                        'yAxis': {'type': 'value',
+                                  'axisLabel': {'color': '#8a8a94', 'fontFamily': 'Google Sans Code, monospace', 'fontSize': 10},
+                                  'splitLine': {'lineStyle': {'color': 'rgba(138,138,148,0.16)', 'type': 'dashed'}}},
                         'series': [
-                            {'name': target, 'type': 'line', 'smooth': False, 'showSymbol': False, 'lineStyle': {'width': 3}, 'data': list(data["history"])}
+                            {'name': target, 'type': 'line', 'smooth': 0.25, 'showSymbol': False, 'lineStyle': {'width': 2.5}, 'data': list(data["history"])}
                             for target, data in network_state["targets"].items()
                         ],
-                        'color': ['#3b82f6', '#a855f7', '#f97316']
+                        'color': ['#4f44e1', '#9333ea', '#0ea5e9']
                     }).classes('w-full h-64')
 
                 # Targets Status Grid
                 target_cards = {}
                 with ui.grid().classes('w-full gap-4 grid-cols-1 sm:grid-cols-3'):
                     for target in network_state["targets"].keys():
-                        with ui.card().classes('glass-card items-center text-center p-4 transition-all') as c:
-                            ui.label(target).classes('text-sm font-medium text-slate-500 dark:text-gray-400 mb-1')
-                            lat_label = ui.label('0.0 ms').classes('text-2xl font-bold text-slate-800 dark:text-white')
-                            loss_label = ui.label('0.0% loss').classes('text-xs text-positive font-semibold mt-1 bg-green-100 dark:bg-green-900/30 px-2 py-0.5 rounded')
+                        with ui.card().classes('glass-card items-start p-5 transition-all gap-2') as c:
+                            ui.label(target.upper()).classes('stat-label')
+                            lat_label = ui.label('0.0 ms').classes('text-2xl font-medium stitch-mono').style('color:var(--ink)')
+                            loss_label = ui.label('0.0% loss').classes('stitch-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full').style('background:var(--positive-soft);color:var(--positive)')
                             target_cards[target] = {'lat': lat_label, 'loss': loss_label, 'card': c}
 
             # Right Column (AI & Logs)
             with ui.column().classes('col-span-1 gap-4'):
-                # AI Insights
-                with ui.card().classes('glass-card w-full relative overflow-hidden p-4'):
-                    ui.html('<div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-blue-500/5 z-0 pointer-events-none"></div>')
-                    with ui.row().classes('w-full justify-between items-center mb-3 z-10'):
+                # AI Insights — Stitch Reflect Card
+                with ui.card().classes('glass-card w-full relative overflow-hidden p-5'):
+                    ui.element('div').classes('stitch-aurora-bar')
+                    with ui.row().classes('w-full justify-between items-center mb-2'):
                         with ui.row().classes('items-center gap-2'):
-                            ui.icon('auto_awesome', color='purple-400').classes('animate-pulse')
-                            ui.label('AI Insights').classes('font-bold text-purple-700 dark:text-purple-400')
-                    ai_label = ui.label(network_state["ai_insights"]).classes('text-sm text-slate-600 dark:text-gray-300 z-10 whitespace-pre-line leading-relaxed')
+                            ui.label('NETWORK · REFLECT').classes('stitch-mono text-[11px] font-semibold tracking-wider').style('color:var(--brand)')
+                            ui.element('span').classes('stitch-cursor')
+                    ai_label = ui.label(network_state["ai_insights"]).classes('stitch-mono text-xs whitespace-pre-line leading-relaxed').style('color:var(--ink)')
 
                 # Action Buttons
-                with ui.card().classes('glass-card w-full p-4'):
-                    ui.label('Actions').classes('font-semibold text-slate-700 dark:text-gray-300 mb-3')
-                    with ui.button('Generate ISP Report', icon='description', color='primary').props('unelevated rounded outline').classes('w-full mb-2 shadow-sm'):
+                with ui.card().classes('glass-card w-full p-5 gap-3'):
+                    ui.label('DIAGNOSTIC ACTIONS').classes('stat-label')
+                    with ui.button('Generate ISP Report', icon='description').props('unelevated no-caps').classes('stitch-glow-btn w-full'):
                         ui.tooltip('Calls Gemini to generate a formal ISP accountability report')
-                    with ui.button('Run Manual Traceroute', icon='route', color='secondary').props('unelevated rounded outline').classes('w-full shadow-sm'):
+                    with ui.button('Run Manual Traceroute', icon='route').props('unelevated no-caps').classes('stitch-dark-btn w-full'):
                         pass
 
-                # Route Log
-                with ui.card().classes('glass-card w-full flex-grow p-4'):
-                    with ui.row().classes('w-full items-center gap-2 mb-3'):
-                        ui.icon('list_alt', color='gray-400')
-                        ui.label('Route Events').classes('font-semibold text-slate-700 dark:text-gray-300')
-                    log_container = ui.column().classes('w-full text-xs font-mono text-slate-600 dark:text-gray-400 gap-2')
+                # Route Log — Stitch Terminal Block
+                with ui.card().classes('glass-card w-full flex-grow p-5 gap-3'):
+                    with ui.row().classes('w-full items-center justify-between'):
+                        ui.label('ROUTE EVENTS').classes('stat-label')
+                        ui.icon('terminal', size='16px').style('color:var(--subtle)')
+                    log_container = ui.column().classes('w-full stitch-mono text-[11px] gap-2 p-3 rounded-xl').style('background:var(--inset);border:1px solid var(--stroke);color:var(--muted)')
                     for log in network_state["route_log"]:
                         with log_container:
                             ui.label(log)
@@ -1506,11 +1933,11 @@ def render_network_content():
             elements['loss'].set_text(f"{data['packet_loss']:.1f}% loss")
 
             if data['packet_loss'] > 0:
-                elements['loss'].classes(replace='text-xs text-negative font-semibold mt-1 bg-red-100 dark:bg-red-900/30 px-2 py-0.5 rounded animate-pulse')
-                elements['card'].classes(add='border-2 border-red-500/50')
+                elements['loss'].classes(replace='stitch-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full').style(replace='background:var(--negative-soft);color:var(--negative)')
+                elements['card'].style(replace='border-color:var(--negative) !important')
             else:
-                elements['loss'].classes(replace='text-xs text-positive font-semibold mt-1 bg-green-100 dark:bg-green-900/30 px-2 py-0.5 rounded')
-                elements['card'].classes(remove='border-2 border-red-500/50')
+                elements['loss'].classes(replace='stitch-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full').style(replace='background:var(--positive-soft);color:var(--positive)')
+                elements['card'].style(replace='')
 
         ai_label.set_text(network_state["ai_insights"])
 
@@ -1616,24 +2043,24 @@ def render_ports_content():
     rows = port_inventory_rows()
     stat_labels = []
     with ui.column().classes('w-full gap-5'):
-        with ui.row().classes('w-full items-center justify-between gap-3'):
-            with ui.row().classes('items-center gap-2'):
-                ui.badge('SNAPSHOT', color='primary').props('outline')
-                ui.label('orangepi4pro · supplied socket inventory').classes('text-sm').style('color:var(--muted)')
-            ui.label('Simulated controls · no host commands').classes('text-xs').style('color:var(--muted)')
+        with ui.row().classes('w-full items-center justify-between gap-3 flex-wrap'):
+            with ui.row().classes('items-center gap-2.5'):
+                ui.label('SNAPSHOT').classes('stitch-mono text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full').style('background:var(--brand-soft);color:var(--brand-ink)')
+                ui.label('orangepi4pro · supplied socket inventory').classes('stitch-mono text-xs').style('color:var(--muted)')
+            ui.label('SIMULATED CONTROLS · NO HOST COMMANDS').classes('stitch-mono text-[10.5px]').style('color:var(--subtle)')
 
         with ui.element('div').classes('w-full grid grid-cols-2 md:grid-cols-4 gap-3'):
             stats = [
-                ('Occupied port numbers', len({row['port'] for row in rows}), 'Across TCP and UDP'),
-                ('TCP ports', sum(row['protocol'] == 'TCP' for row in rows), 'Listening sockets'),
-                ('UDP ports', sum(row['protocol'] == 'UDP' for row in rows), 'Bound sockets'),
-                ('Loopback only', sum(row['scope'] == 'Loopback only' for row in rows), 'Protocol / port groups'),
+                ('OCCUPIED PORTS', len({row['port'] for row in rows}), 'Across TCP and UDP'),
+                ('TCP PORTS', sum(row['protocol'] == 'TCP' for row in rows), 'Listening sockets'),
+                ('UDP PORTS', sum(row['protocol'] == 'UDP' for row in rows), 'Bound sockets'),
+                ('LOOPBACK ONLY', sum(row['scope'] == 'Loopback only' for row in rows), 'Protocol / port groups'),
             ]
             for title, count, caption in stats:
-                with ui.card().classes('glass-card w-full p-5 gap-2'):
-                    ui.label(title).classes('text-xs font-medium').style('color:var(--muted)')
-                    stat_labels.append(ui.label(str(count)).classes('text-3xl font-semibold').style('color:var(--ink);font-variant-numeric:tabular-nums'))
-                    ui.label(caption).classes('text-xs').style('color:var(--muted)')
+                with ui.card().classes('glass-card w-full p-5 gap-1.5'):
+                    ui.label(title).classes('stat-label')
+                    stat_labels.append(ui.label(str(count)).classes('text-3xl font-medium stitch-mono').style('color:var(--ink)'))
+                    ui.label(caption).classes('text-xs').style('color:var(--subtle)')
 
         with ui.card().classes('glass-card w-full p-5 gap-4'):
             with ui.row().classes('w-full items-center justify-between gap-3'):
@@ -1711,40 +2138,67 @@ def render_ports_content():
             ui.label('A listed port is occupied in this snapshot. Network bind does not prove internet access; firewall and routing still apply. An unlisted port is not guaranteed free now.').classes('text-xs leading-relaxed').style('color:var(--muted);max-width:850px')
 
 # ─────────────────────────────────────────────────────────────────────────────
-#  MAIN SPA PAGE
+#  MAIN SPA PAGE — Stitch Loop Shell
 # ─────────────────────────────────────────────────────────────────────────────
 @ui.page('/')
 def index_page():
     dark_mode = ui.dark_mode()
-    dark_mode.enable()
+    dark_mode.disable()
     add_common_styles()
-    ui.colors(primary='#226dbe', secondary='#6557b8', accent='#a66328',
-              positive='#16805e', warning='#b77915')
+    ui.colors(primary='#4f44e1', secondary='#9333ea', accent='#0ea5e9',
+              positive='#059669', warning='#d97706', negative='#e11d48')
 
     with ui.header().classes('app-topbar items-center justify-between'):
-        with ui.row().classes('items-center gap-3'):
-            with ui.element('div').classes('brand-symbol'):
-                ui.icon('dns', size='21px')
-            with ui.column().classes('gap-0'):
-                ui.label('homelab').classes('brand-name')
-                ui.label('CONTROL CENTER').classes('brand-caption')
+        # Left: Stitch Loop dark-capsule brand pill + Experiment tag
+        with ui.element('div').classes('stitch-brand-pill'):
+            with ui.element('span').classes('stitch-mark'):
+                ui.element('span').classes('stitch-mark-dot')
+                ui.element('span').classes('stitch-mark-dot')
+            ui.label('Homelab Loop').classes('brand-name')
+            ui.label('Live').classes('stitch-exp-tag')
+
+        # Center: Floating pill workspace navigation
         toggle = ui.toggle(['Server', 'Energy', 'Plugs', 'Network', 'Ports'], value='Server').props('unelevated no-caps').classes('workspace-nav')
-        with ui.row().classes('items-center gap-3'):
-            ui.label().bind_text_from(globals(), 'last_update', backward=lambda x: f'Updated {x}' if x else 'Collecting data').classes('shell-update')
-            ui.button(icon='dark_mode', on_click=dark_mode.toggle).props('flat round aria-label="Toggle theme"').classes('theme-button').bind_icon_from(dark_mode, 'value', backward=lambda x: 'light_mode' if x else 'dark_mode')
+
+        # Right: Running-now telemetry pill + theme toggle
+        with ui.row().classes('items-center gap-2.5'):
+            with ui.element('div').classes('stitch-live-pill'):
+                ui.element('span').classes('stitch-live-dot')
+                ui.label().bind_text_from(
+                    globals(), 'last_update',
+                    backward=lambda x: f'running now · {x}' if x else 'initializing'
+                )
+            ui.button(icon='dark_mode', on_click=dark_mode.toggle).props(
+                'flat round aria-label="Toggle theme"'
+            ).classes('theme-button').bind_icon_from(
+                dark_mode, 'value', backward=lambda x: 'light_mode' if x else 'dark_mode'
+            )
 
     headings = {
-        'Server': ('Server overview', 'System resources, room conditions and connected devices.'),
-        'Energy': ('Energy monitor', 'Power consumption, daily usage and cost estimates.'),
-        'Plugs': ('Device fleet', 'Monitor and control your connected smart plugs.'),
-        'Network': ('Network monitor', 'Latency, packet loss and route diagnostics.'),
-        'Ports': ('Port inventory', 'See occupied ports and the processes using them.'),
+        'Server': ('Server overview', 'System resources, room conditions and connected devices.', 'dns'),
+        'Energy': ('Energy monitor', 'Power consumption, daily usage and TNB tariff estimates.', 'bolt'),
+        'Plugs': ('Device fleet', 'Monitor and control your connected smart plugs across zones.', 'power'),
+        'Network': ('Network monitor', 'Real-time latency, packet loss and route diagnostics.', 'router'),
+        'Ports': ('Port inventory', 'Inspect occupied sockets and the processes bound to them.', 'lan'),
     }
     with ui.column().classes('dashboard-main'):
-        with ui.column().classes('page-heading gap-1'):
-            ui.label('YOUR HOMELAB').bind_text_from(toggle, 'value', backward=lambda x: f'HOMELAB / {x.upper()}').classes('page-eyebrow')
-            ui.label().bind_text_from(toggle, 'value', backward=lambda x: headings[x][0]).classes('page-title')
-            ui.label().bind_text_from(toggle, 'value', backward=lambda x: headings[x][1]).classes('page-description')
+        with ui.row().classes('page-heading w-full items-center gap-4'):
+            with ui.element('div').classes('stitch-aurora-ring'):
+                with ui.element('div').classes('stitch-aurora-ring-inner'):
+                    header_icon = ui.icon('dns', size='18px')
+            with ui.column().classes('gap-0.5'):
+                ui.label('HOMELAB / SERVER').bind_text_from(
+                    toggle, 'value', backward=lambda x: f'HOMELAB / {x.upper()}'
+                ).classes('page-eyebrow')
+                ui.label().bind_text_from(
+                    toggle, 'value', backward=lambda x: headings[x][0]
+                ).classes('page-title')
+                ui.label().bind_text_from(
+                    toggle, 'value', backward=lambda x: headings[x][1]
+                ).classes('page-description')
+
+        toggle.on_value_change(lambda e: header_icon.props(f'name={headings[e.value][2]}'))
+
         with ui.tab_panels(toggle, value='Server').classes('w-full bg-transparent p-0'):
             with ui.tab_panel('Server').classes('p-0'):
                 render_server_content(on_nav_to_plugs=lambda: toggle.set_value('Plugs'))

@@ -31,28 +31,30 @@ def index_page():
     dark_mode.enable()
     add_common_styles()
     ui.colors(
-        primary='#226dbe', secondary='#6557b8', accent='#a66328',
-        positive='#16805e', warning='#b77915', negative='#c23d58'
+        primary='#4f44e1', secondary='#9333ea', accent='#0ea5e9',
+        positive='#059669', warning='#d97706', negative='#e11d48'
     )
 
-    # ── Horizon App Topbar ────────────────────────────────────────────────────
+    # ── Stitch Loop App Topbar ────────────────────────────────────────────────
     with ui.header().classes('app-topbar items-center justify-between'):
-        with ui.row().classes('items-center gap-3'):
-            with ui.element('div').classes('brand-symbol'):
-                ui.icon('dns', size='21px')
-            with ui.column().classes('gap-0'):
-                ui.label('homelab').classes('brand-name')
-                ui.label('CONTROL CENTER').classes('brand-caption')
+        with ui.element('div').classes('stitch-brand-pill'):
+            with ui.element('span').classes('stitch-mark'):
+                ui.element('span').classes('stitch-mark-dot')
+                ui.element('span').classes('stitch-mark-dot')
+            ui.label('Homelab Loop').classes('brand-name')
+            ui.label('Live').classes('stitch-exp-tag')
 
         toggle = ui.toggle(
             ['Server', 'Energy', 'Plugs', 'Network', 'Ports'], value='Server'
-        ).props('unelevated no-caps toggle-text-color="custom-ink"').classes('workspace-nav')
+        ).props('unelevated no-caps').classes('workspace-nav')
 
-        with ui.row().classes('items-center gap-3'):
-            ui.label().bind_text_from(
-                state, 'last_update',
-                backward=lambda x: f'Updated {x}' if x else 'Collecting data'
-            ).classes('shell-update')
+        with ui.row().classes('items-center gap-2.5'):
+            with ui.element('div').classes('stitch-live-pill'):
+                ui.element('span').classes('stitch-live-dot')
+                ui.label().bind_text_from(
+                    state, 'last_update',
+                    backward=lambda x: f'running now · {x}' if x else 'initializing'
+                )
             ui.button(icon='light_mode', on_click=lambda: dark_mode.toggle()).props(
                 'flat round aria-label="Toggle theme"'
             ).classes('theme-button').bind_icon_from(
@@ -61,27 +63,32 @@ def index_page():
 
     # ── Page heading copy per tab ─────────────────────────────────────────────
     headings = {
-        'Server':  ('Server overview',  'System resources, room conditions and connected devices.'),
-        'Energy':  ('Energy monitor',   'Power consumption, daily usage and cost estimates.'),
-        'Plugs':   ('Device fleet',     'Monitor and control your connected smart plugs.'),
-        'Network': ('Network monitor',  'Latency, packet loss and route diagnostics.'),
-        'Ports': ('Port inventory', 'Live host sockets and configured service controls.'),
+        'Server':  ('Server overview',  'System resources, room conditions and connected devices.', 'dns'),
+        'Energy':  ('Energy monitor',   'Power consumption, daily usage and TNB tariff estimates.', 'bolt'),
+        'Plugs':   ('Device fleet',     'Monitor and control your connected smart plugs across zones.', 'power'),
+        'Network': ('Network monitor',  'Real-time latency, packet loss and route diagnostics.', 'router'),
+        'Ports':   ('Port inventory',   'Live host sockets and configured service controls.', 'lan'),
     }
 
     # ── Main content shell ────────────────────────────────────────────────────
     with ui.column().classes('dashboard-main'):
-        with ui.column().classes('page-heading gap-1'):
-            ui.label('YOUR HOMELAB').bind_text_from(
-                toggle, 'value', backward=lambda x: f'HOMELAB / {x.upper()}'
-            ).classes('page-eyebrow')
-            ui.label().bind_text_from(
-                toggle, 'value', backward=lambda x: headings[x][0]
-            ).classes('page-title')
-            ui.label().bind_text_from(
-                toggle, 'value', backward=lambda x: headings[x][1]
-            ).classes('page-description')
+        with ui.row().classes('page-heading w-full items-center gap-4'):
+            with ui.element('div').classes('stitch-aurora-ring'):
+                with ui.element('div').classes('stitch-aurora-ring-inner'):
+                    header_icon = ui.icon('dns', size='18px')
+            with ui.column().classes('gap-0.5'):
+                ui.label('HOMELAB / SERVER').bind_text_from(
+                    toggle, 'value', backward=lambda x: f'HOMELAB / {x.upper()}'
+                ).classes('page-eyebrow')
+                ui.label().bind_text_from(
+                    toggle, 'value', backward=lambda x: headings[x][0]
+                ).classes('page-title')
+                ui.label().bind_text_from(
+                    toggle, 'value', backward=lambda x: headings[x][1]
+                ).classes('page-description')
 
         async def on_tab_change(e):
+            header_icon.props(f'name={headings[e.value][2]}')
             if e.value == 'Network':
                 from services.monitoring_agent import cached_report
                 with state.network_lock:
